@@ -77,7 +77,7 @@
 </section>
 <section class="course-section">
 <h2 data-os-i18n="新增課程">📚 新增課程</h2>
-<p>建立自己的課程，讓課表更加完整！</p>
+<p data-os-i18n="建立自己的課程，讓課表更加完整！">建立自己的課程，讓課表更加完整！</p>
 <div class="course-form">
 <span data-os-i18n="課程名稱">課程名稱</span>
 <input id="courseName" placeholder="請輸入課程名稱" data-os-placeholder="請輸入課程名稱" type="text"/>
@@ -106,7 +106,7 @@
 <input id="courseTeacher" placeholder="授課老師（選填）" data-os-placeholder="授課老師（選填）" type="text"/>
 <span data-os-i18n="課程顏色">課程顏色</span>
 <div class="color-picker">
-<label for="courseColor" data-os-i18n="課程顏色">課程顏色</label>
+
 <label for="courseColorMode" data-os-i18n="配色模式">配色模式</label><select id="courseColorMode"><option value="theme" data-os-i18n="跟隨系統主題（預設）">跟隨系統主題（預設）</option><option value="custom" data-os-i18n="自訂課程顏色">自訂課程顏色</option></select><div id="courseCustomColor"><input id="courseColor" type="color" value="#b8a4f5"/></div>
 </div>
 <!-- 新增按鈕 -->
@@ -132,7 +132,7 @@
 </section>
 </main></div>
 <dialog aria-labelledby="quickCourseTitle" id="quickCourseDialog">
-<div class="quick-heading"><h2 data-os-i18n="新增課程" id="quickCourseTitle">新增課程</h2><button aria-label="關閉" id="quickClose" type="button">×</button></div>
+<div class="quick-heading"><h2 data-os-i18n="新增課程" id="quickCourseTitle">新增課程</h2><button aria-label="關閉" data-os-aria="關閉" id="quickClose" type="button">×</button></div>
 <p id="quickCourseHint"></p><div id="quickCourseBody"></div>
 <div class="quick-actions"><button hidden="" id="quickDelete" type="button" data-os-i18n="刪除課程">刪除課程</button></div>
 </dialog>
