@@ -286,5 +286,15 @@
   "本週學習趨勢": "Tendências de estudo desta semana",
   "各課程累計學習時間": "Tempo total por disciplina",
   "選擇課程": "Escolher disciplina",
-  "手動輸入課程": "Digitar disciplina manualmente"
+  "手動輸入課程": "Digitar disciplina manualmente",
+  "我的回饋紀錄": "Meu histórico de feedback",
+  "尚無回饋紀錄": "Ainda não há feedback",
+  "待處理": "Pendente",
+  "已處理": "Resolvido",
+  "第 {page} / {total} 頁": "Página {page} / {total}",
+  "回饋已送出": "Feedback enviado",
+  "回饋送出失敗": "Não foi possível enviar o feedback",
+  "無法讀取回饋紀錄": "Não foi possível carregar o histórico",
+  "請輸入回饋內容": "Insira seu feedback",
+  "正在讀取回饋紀錄…": "Carregando histórico…"
 }

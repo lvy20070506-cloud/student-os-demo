@@ -286,5 +286,15 @@
   "本週學習趨勢": "Lerntrend diese Woche",
   "各課程累計學習時間": "Gesamte Lernzeit je Kurs",
   "選擇課程": "Kurs auswählen",
-  "手動輸入課程": "Kurs manuell eingeben"
+  "手動輸入課程": "Kurs manuell eingeben",
+  "我的回饋紀錄": "Mein Feedbackverlauf",
+  "尚無回饋紀錄": "Noch kein Feedback",
+  "待處理": "Offen",
+  "已處理": "Bearbeitet",
+  "第 {page} / {total} 頁": "Seite {page} / {total}",
+  "回饋已送出": "Feedback gesendet",
+  "回饋送出失敗": "Feedback konnte nicht gesendet werden",
+  "無法讀取回饋紀錄": "Feedbackverlauf konnte nicht geladen werden",
+  "請輸入回饋內容": "Feedback eingeben",
+  "正在讀取回饋紀錄…": "Feedbackverlauf wird geladen…"
 }

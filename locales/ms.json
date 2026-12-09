@@ -286,5 +286,15 @@
   "本週學習趨勢": "Trend belajar minggu ini",
   "各課程累計學習時間": "Jumlah masa belajar mengikut kursus",
   "選擇課程": "Pilih kursus",
-  "手動輸入課程": "Masukkan kursus secara manual"
+  "手動輸入課程": "Masukkan kursus secara manual",
+  "我的回饋紀錄": "Sejarah maklum balas saya",
+  "尚無回饋紀錄": "Tiada maklum balas lagi",
+  "待處理": "Menunggu tindakan",
+  "已處理": "Selesai",
+  "第 {page} / {total} 頁": "Halaman {page} / {total}",
+  "回饋已送出": "Maklum balas dihantar",
+  "回饋送出失敗": "Gagal menghantar maklum balas",
+  "無法讀取回饋紀錄": "Gagal memuatkan sejarah maklum balas",
+  "請輸入回饋內容": "Masukkan maklum balas",
+  "正在讀取回饋紀錄…": "Memuatkan sejarah maklum balas…"
 }

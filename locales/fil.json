@@ -286,5 +286,15 @@
   "本週學習趨勢": "Uso ng pag-aaral ngayong linggo",
   "各課程累計學習時間": "Kabuuang oras bawat kurso",
   "選擇課程": "Pumili ng kurso",
-  "手動輸入課程": "Ilagay ang kurso"
+  "手動輸入課程": "Ilagay ang kurso",
+  "我的回饋紀錄": "Kasaysayan ng aking puna",
+  "尚無回饋紀錄": "Wala pang puna",
+  "待處理": "Nakabinbin",
+  "已處理": "Nalutas na",
+  "第 {page} / {total} 頁": "Pahina {page} / {total}",
+  "回饋已送出": "Naipadala ang puna",
+  "回饋送出失敗": "Hindi naipadala ang puna",
+  "無法讀取回饋紀錄": "Hindi ma-load ang kasaysayan ng puna",
+  "請輸入回饋內容": "Ilagay ang iyong puna",
+  "正在讀取回饋紀錄…": "Nilo-load ang kasaysayan ng puna…"
 }

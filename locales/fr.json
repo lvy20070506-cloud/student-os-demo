@@ -286,5 +286,15 @@
   "本週學習趨勢": "Tendances d’étude cette semaine",
   "各課程累計學習時間": "Temps d’étude total par cours",
   "選擇課程": "Choisir un cours",
-  "手動輸入課程": "Saisir le cours manuellement"
+  "手動輸入課程": "Saisir le cours manuellement",
+  "我的回饋紀錄": "Historique de mes retours",
+  "尚無回饋紀錄": "Aucun retour pour le moment",
+  "待處理": "En attente",
+  "已處理": "Traité",
+  "第 {page} / {total} 頁": "Page {page} / {total}",
+  "回饋已送出": "Retour envoyé",
+  "回饋送出失敗": "Échec de l’envoi",
+  "無法讀取回饋紀錄": "Impossible de charger l’historique",
+  "請輸入回饋內容": "Saisissez votre retour",
+  "正在讀取回饋紀錄…": "Chargement de l’historique…"
 }

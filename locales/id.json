@@ -286,5 +286,15 @@
   "本週學習趨勢": "Tren belajar minggu ini",
   "各課程累計學習時間": "Total waktu belajar per mata kuliah",
   "選擇課程": "Pilih mata kuliah",
-  "手動輸入課程": "Masukkan mata kuliah manual"
+  "手動輸入課程": "Masukkan mata kuliah manual",
+  "我的回饋紀錄": "Riwayat masukan saya",
+  "尚無回饋紀錄": "Belum ada masukan",
+  "待處理": "Menunggu",
+  "已處理": "Selesai",
+  "第 {page} / {total} 頁": "Halaman {page} / {total}",
+  "回饋已送出": "Masukan terkirim",
+  "回饋送出失敗": "Gagal mengirim masukan",
+  "無法讀取回饋紀錄": "Gagal memuat riwayat masukan",
+  "請輸入回饋內容": "Masukkan isi masukan",
+  "正在讀取回饋紀錄…": "Memuat riwayat masukan…"
 }

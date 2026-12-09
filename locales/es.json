@@ -286,5 +286,15 @@
   "本週學習趨勢": "Tendencias de estudio esta semana",
   "各課程累計學習時間": "Tiempo total por curso",
   "選擇課程": "Elegir curso",
-  "手動輸入課程": "Introducir curso manualmente"
+  "手動輸入課程": "Introducir curso manualmente",
+  "我的回饋紀錄": "Mi historial de comentarios",
+  "尚無回饋紀錄": "Todavía no hay comentarios",
+  "待處理": "Pendiente",
+  "已處理": "Resuelto",
+  "第 {page} / {total} 頁": "Página {page} / {total}",
+  "回饋已送出": "Comentario enviado",
+  "回饋送出失敗": "No se pudo enviar el comentario",
+  "無法讀取回饋紀錄": "No se pudo cargar el historial",
+  "請輸入回饋內容": "Escribe tu comentario",
+  "正在讀取回饋紀錄…": "Cargando historial…"
 }

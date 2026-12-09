@@ -286,5 +286,15 @@
   "本週學習趨勢": "Xu hướng học tuần này",
   "各課程累計學習時間": "Tổng thời gian học theo môn",
   "選擇課程": "Chọn môn học",
-  "手動輸入課程": "Nhập môn học thủ công"
+  "手動輸入課程": "Nhập môn học thủ công",
+  "我的回饋紀錄": "Lịch sử góp ý của tôi",
+  "尚無回饋紀錄": "Chưa có góp ý",
+  "待處理": "Chờ xử lý",
+  "已處理": "Đã xử lý",
+  "第 {page} / {total} 頁": "Trang {page} / {total}",
+  "回饋已送出": "Đã gửi góp ý",
+  "回饋送出失敗": "Không thể gửi góp ý",
+  "無法讀取回饋紀錄": "Không thể tải lịch sử góp ý",
+  "請輸入回饋內容": "Nhập nội dung góp ý",
+  "正在讀取回饋紀錄…": "Đang tải lịch sử góp ý…"
 }
