@@ -215,12 +215,12 @@ function renderWeeklySchedule() {
   const headerRow = document.createElement("tr");
 
   const periodHeader = document.createElement("th");
-  periodHeader.textContent = "節次";
+  periodHeader.textContent = window.osTranslate("節次");
   headerRow.appendChild(periodHeader);
 
   days.forEach(day => {
     const th = document.createElement("th");
-    th.textContent = day;
+    th.textContent = window.osTranslate(day);
     headerRow.appendChild(th);
   });
 
@@ -236,7 +236,7 @@ function renderWeeklySchedule() {
 
     // 顯示節次與時間
     const timeCell = document.createElement("th");
-    timeCell.textContent = `第 ${currentPeriod} 節`;
+    timeCell.textContent = window.osTranslate("第 {n} 節", {n:currentPeriod});
 
     const timeText = document.createElement("small");
     timeText.textContent =
@@ -300,7 +300,7 @@ function renderWeeklySchedule() {
 
         const date = document.getElementById('leaveViewDate')?.value;
         const r = window.osLeave?.rows().find(x=>x.leave_date===date);
-        if(r && (new Date(date+'T12:00:00').getDay()||7)===dayNumber){const missed=Array.from({length:span},(_,i)=>currentPeriod+i).filter(p=>r.all_day||r.periods.includes(p));if(missed.length){const mark=document.createElement('small');mark.className='leave-mark';mark.textContent='請假：第 '+missed.join('、')+' 節';content.append(mark)}}
+        if(r && (new Date(date+'T12:00:00').getDay()||7)===dayNumber){const missed=Array.from({length:span},(_,i)=>currentPeriod+i).filter(p=>r.all_day||r.periods.includes(p));if(missed.length){const mark=document.createElement('small');mark.className='leave-mark';mark.textContent=window.osTranslate('請假')+': '+window.osTranslate('第 {n} 節',{n:missed.join(', ')});content.append(mark)}}
         cell.appendChild(content);
       } else {
         cell.className = "empty-cell";
@@ -308,7 +308,7 @@ function renderWeeklySchedule() {
 
       cell.tabIndex = 0;
       cell.setAttribute("role", "button");
-      cell.setAttribute("aria-label", `${day} 第 ${currentPeriod} 節 ${course ? "編輯 " + course.name : "新增課程"}`);
+      cell.setAttribute("aria-label", `${window.osTranslate(day)} ${window.osTranslate("第 {n} 節",{n:currentPeriod})} ${course ? window.osTranslate("編輯") + " " + course.name : window.osTranslate("新增課程")}`);
       const open = () => openQuickCourse(dayNumber, currentPeriod, course);
       cell.addEventListener("click", open);
       cell.addEventListener("keydown", event => {
@@ -515,7 +515,7 @@ function renderCourseList() {
   courseList.innerHTML = "";
 
   if (courses.length === 0) {
-    courseList.textContent = "目前還沒有新增課程！";
+    courseList.textContent = window.osTranslate("目前還沒有新增課程！");
     return;
   }
 
@@ -535,19 +535,19 @@ function renderCourseList() {
 
     const detail = document.createElement("p");
     detail.textContent =
-      `${days[Number(course.day) - 1] || "未設定"}｜` +
-      `第 ${course.start}～${course.end} 節`;
+      `${window.osTranslate(days[Number(course.day) - 1] || "未設定")}｜` +
+      window.osTranslate("第 {n} 節",{n: `${course.start}–${course.end}`});
 
     const room = document.createElement("p");
-    room.textContent = "🏫 教室：" + (course.room || "未設定");
+    room.textContent = "🏫 " + window.osTranslate("上課教室") + ": " + (course.room || window.osTranslate("未設定"));
 
     const teacher = document.createElement("p");
-    teacher.textContent = "👩‍🏫 老師：" + (course.teacher || "未設定");
+    teacher.textContent = "👩‍🏫 " + window.osTranslate("授課老師") + ": " + (course.teacher || window.osTranslate("未設定"));
 
     info.append(name, detail, room, teacher);
     // 編輯按鈕
     const editBtn = document.createElement("button");
-    editBtn.textContent = "✏️ 編輯";
+    editBtn.textContent = "✏️ " + window.osTranslate("編輯");
     editBtn.className = "edit-btn";
 
     editBtn.addEventListener("click", () => {
@@ -555,7 +555,7 @@ function renderCourseList() {
     });
 
     const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "🗑️ 刪除";
+    deleteBtn.textContent = "🗑️ " + window.osTranslate("刪除");
     deleteBtn.className = "delete-btn";
 
     deleteBtn.addEventListener("click", async () => {
