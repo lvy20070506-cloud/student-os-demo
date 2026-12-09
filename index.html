@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 
-<html lang="zh-Hant">
+<html lang="zh-Hant" translate="no">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Student OS｜首頁</title>
+<title data-os-i18n="Student OS｜首頁">Student OS｜首頁</title>
 <link href="dashboard.css" rel="stylesheet"/>
 <script src="demo-db.js"></script>
 <script defer="" src="auth-guard.js"></script>
@@ -16,7 +16,7 @@
 <link href="preferences.css" rel="stylesheet"/>
 <link href="color-picker.css" rel="stylesheet"/>
 <script defer="" src="color-picker.js"></script>
-<link href="leave.css" rel="stylesheet"/><script defer="" src="leave.js"></script><link href="learning-preference.css" rel="stylesheet"/><script src="learning-preference.js"></script></head>
+<link href="leave.css" rel="stylesheet"/><script defer="" src="leave.js"></script><link href="learning-preference.css" rel="stylesheet"/><script src="learning-preference.js"></script><meta content="notranslate" name="google"/></head>
 <body class="os-unified os-sidebar-collapsed" data-page="dashboard">
 <div class="app">
 <aside class="sidebar">
@@ -110,7 +110,7 @@
 <a class="action" data-os-i18n="前往作業管理 →" href="tasks.html">前往作業管理 →</a>
 </section>
 </div>
-<section class="panel"><h3 data-os-i18n="意見回饋">意見回饋</h3><form id="studentFeedback"><textarea data-os-placeholder="請勿填寫敏感個人資料" maxlength="2000" name="body" placeholder="請勿填寫敏感個人資料" required="" style="width:100%;min-height:80px"></textarea><button data-os-i18n="送出回饋" type="submit">送出回饋</button></form><p id="feedbackStatus" role="status"></p><div id="feedbackHistory" class="feedback-history"><h3 data-os-i18n="我的回饋紀錄">我的回饋紀錄</h3><p id="feedbackHistoryStatus" role="status"></p><div id="feedbackRows"></div><div class="feedback-pagination"><button id="feedbackPrev" type="button" data-os-i18n="上一頁" disabled>上一頁</button><span id="feedbackPage" aria-live="polite"></span><button id="feedbackNext" type="button" data-os-i18n="下一頁" disabled>下一頁</button></div></div></section><footer>Student OS · 雲端資料儀表板 · 規則式智慧分析</footer>
+<section class="panel"><h3 data-os-i18n="意見回饋">意見回饋</h3><form id="studentFeedback"><textarea data-os-placeholder="請勿填寫敏感個人資料" maxlength="2000" name="body" placeholder="請勿填寫敏感個人資料" required="" style="width:100%;min-height:80px"></textarea><button data-os-i18n="送出回饋" type="submit">送出回饋</button></form><p id="feedbackStatus" role="status"></p><div class="feedback-history" id="feedbackHistory"><h3 data-os-i18n="我的回饋紀錄">我的回饋紀錄</h3><p id="feedbackHistoryStatus" role="status"></p><div id="feedbackRows"></div><div class="feedback-pagination"><button data-os-i18n="上一頁" disabled="" id="feedbackPrev" type="button">上一頁</button><span aria-live="polite" id="feedbackPage"></span><button data-os-i18n="下一頁" disabled="" id="feedbackNext" type="button">下一頁</button></div></div></section><footer>Student OS · 雲端資料儀表板 · 規則式智慧分析</footer>
 </main>
 </div>
 <script src="cloud.js"></script>

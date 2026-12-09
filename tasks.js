@@ -608,19 +608,19 @@ function showTaskRecommendation() {
 
   if (days < 0) {
     reason.textContent =
-      `⚠️ 已逾期 ${Math.abs(days)} 天，建議優先確認是否仍需補交。`;
+      '⚠️ '+taskT('逾期 {n} 天',{n:Math.abs(days)})+' · '+taskT('目前有 {n} 項作業逾期，建議先確認是否能補交。',{n:1});
   } else if (days === 0) {
     reason.textContent =
-      "🚨 今天截止！建議優先完成。";
+      '🚨 '+taskT('今天截止')+' · '+taskT('優先');
   } else if (days <= 2) {
     reason.textContent =
-      `⏰ 剩餘 ${days} 天，建議儘快安排時間完成。`;
+      '⏰ '+taskT('剩餘 {n} 天',{n:days})+' · '+taskT('優先');
   } else if (osTimerEnabled() && Number(recommended.estimatedTime) >= 180) {
     reason.textContent =
-      "📖 這份作業需要較長時間，建議提前分段完成。";
+      '📖 '+taskT('目前可以先依截止日期安排待完成作業。');
   } else {
     reason.textContent =
-      "💜 建議安排適當的學習時間，提早完成作業。";
+      '💜 '+taskT('目前可以先依截止日期安排待完成作業。');
   }
 
   card.append(title, course); if(osTimerEnabled())card.append(time); card.append(reason);
