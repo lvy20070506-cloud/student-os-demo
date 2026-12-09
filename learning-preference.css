@@ -1,0 +1,4 @@
+html[data-os-timer="off"] :is(nav a[href="study.html"], [data-timer-only], #estimatedTime, .efficiency-section){display:none!important}
+.cal-day-actions{display:grid;gap:10px;margin-top:20px}.cal-day-actions button{width:100%;min-height:44px;margin:0!important;box-sizing:border-box}
+
+label[for="osStudyTimer"]{display:block;margin:0 0 12px}#osStudyTimer{display:block;width:100%;max-width:420px;margin:0 0 16px;box-sizing:border-box}

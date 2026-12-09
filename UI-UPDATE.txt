@@ -1,0 +1,6 @@
+Student OS UI upgrade
+Shared theme.css, layout.css, components.css, ui.js.
+Nine application pages updated; documentation unchanged.
+Existing SQL and feature JS unchanged. No new SQL required.
+Existing forms, alerts and deletion logic retained; no global toast or modal conversion.
+Test all pages with an authenticated account before deployment.

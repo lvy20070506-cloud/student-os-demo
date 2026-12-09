@@ -1,0 +1,355 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background:var(--os-bg);
+  font-family: Arial, "Microsoft JhengHei", sans-serif;
+  color:#333;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px;
+  background:var(--os-surface);
+  border-radius:25px;
+}
+
+h1 {
+  text-align: center;
+  color:var(--os-hover);
+}
+
+.container > h2,
+.container > p {
+  text-align: center;
+}
+
+.settings-section,
+.schedule-section {
+  margin-top: 30px;
+  padding: 25px;
+  background:var(--os-surface);
+  border-radius:20px;
+}
+
+.period-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.period-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border:1px solid var(--os-border);
+  border-radius:10px;
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 18px;
+  border:none;
+  border-radius:10px;
+  background:var(--os-primary);
+  color:white;
+  cursor: pointer;
+}
+
+button:hover {
+  background:var(--os-primary);
+}
+
+.delete-btn {
+  background:#eca4af;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 18px;
+  }
+
+  .period-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .period-row span {
+    grid-column: 1 / -1;
+  }
+
+  .period-row .delete-btn {
+    grid-column: 1 / -1;
+  }
+}
+/* 課表可以左右滑動 */
+.schedule-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+/* 每週課表 */
+.weekly-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse:separate;
+  border-spacing:5px;
+  table-layout: fixed;
+}
+
+/* 星期與節次 */
+.weekly-table th {
+  padding: 12px 6px;
+  background:var(--os-soft);
+  border-radius:10px;
+  text-align: center;
+  color:var(--os-hover);
+}
+
+/* 上課時間 */
+.weekly-table small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.6875rem;
+  color:#777;
+}
+
+/* 空白課程格子 */
+.weekly-table td {
+  height: 75px;
+  background:var(--os-surface);
+  border:1px solid var(--os-border);
+  border-radius:10px;
+}
+
+/* 滑鼠移到格子上 */
+.weekly-table td:hover {
+  background:var(--os-bg);
+}
+/* 新增課程區塊 */
+.course-section {
+  background:var(--os-bg);
+  padding: 30px;
+  border-radius:20px;
+  margin: 30px 0;
+}
+
+/* 表單排列 */
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 輸入框與下拉選單 */
+.course-form input:not([type="color"]),
+.course-form select {
+  width: 100%;
+  padding: 14px;
+  border:1px solid var(--os-border);
+  border-radius:10px;
+  font-size: 1rem;
+  background:var(--os-surface);
+  box-sizing: border-box;
+}
+
+/* 顏色選擇 */
+.color-picker {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#courseColor {
+  width: 65px;
+  height: 42px;
+  cursor: pointer;
+}
+
+/* 新增課程按鈕 */
+#addCourseBtn {
+  background:var(--os-primary);
+  color:white;
+  border:none;
+  border-radius:10px;
+  padding: 14px;
+  cursor: pointer;
+}
+
+#addCourseBtn:hover {
+  background:var(--os-primary);
+}
+.course-cell {
+  border-radius:10px;
+  padding: 12px 6px;
+  text-align: center;
+  vertical-align: middle;
+  color:var(--os-text);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.course-cell strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9375rem;
+}
+
+.course-cell div {
+  margin-top: 6px;
+}
+/* 合併後的課程格子 */
+.weekly-table .course-cell {
+  text-align: center;
+  vertical-align: middle;
+  padding: 10px;
+  border-radius:12px;
+  overflow-wrap: anywhere;
+}
+
+/* 課程資訊置中 */
+.course-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  text-align: center;
+  color:var(--os-text);
+}
+
+.course-content strong {
+  font-size: 0.9375rem;
+  font-weight: bold;
+}
+
+.course-content div {
+  font-size: 0.8125rem;
+}
+/* 課表每一節的基本高度 */
+.weekly-table tbody tr {
+  height: 75px;
+}
+
+/* 讓課程資訊在合併格子中置中 */
+.weekly-table .course-cell {
+  vertical-align: middle;
+}
+/* 課程清單區塊 */
+.course-list-section {
+  background:var(--os-surface);
+  border-radius:24px;
+  padding: 30px;
+  margin-top: 30px;
+}
+
+/* 課程卡片 */
+.course-list-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background:var(--os-surface);
+  border:1px solid var(--os-border);
+  border-radius:16px;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+.course-list-card h3 {
+  color:var(--os-hover);
+  margin-top: 0;
+}
+
+.course-list-card p {
+  margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+  .course-list-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+/* 課程管理按鈕 */
+.course-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.edit-btn {
+  background:var(--os-accent,var(--os-primary));
+  color:white;
+  border:none;
+  border-radius:10px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background:var(--os-primary);
+}
+/* 取消編輯按鈕 */
+#cancelEditBtn {
+  background:var(--os-soft);
+  color:var(--os-muted);
+  border:1px solid var(--os-border);
+  border-radius:10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+#cancelEditBtn:hover {
+  background:var(--os-soft);
+}
+
+/* 確保隱藏狀態不會被 CSS 覆蓋 */
+#cancelEditBtn[hidden] {
+  display: none;
+}
+/* 互動課表 */
+.weekly-table td[role="button"] { cursor:pointer; position:relative; transition:box-shadow .15s; }
+.weekly-table td[role="button"]:hover, .weekly-table td[role="button"]:focus-visible { box-shadow:inset 0 0 0 2px var(--os-accent,var(--os-primary)); outline:none; }
+.weekly-table .empty-cell:hover::after, .weekly-table .empty-cell:focus-visible::after { content:"＋"; color:var(--os-hover); font-size:1.5rem; position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+#quickCourseDialog { width:min(520px,calc(100% - 32px)); max-height:85vh; overflow:auto; box-sizing:border-box; border:1px solid var(--os-border); border-radius:22px; padding:24px; background:var(--os-surface); color:var(--os-text); box-shadow:0 20px 80px #39265b33; }
+#quickCourseDialog::backdrop { background:#30264b66; }
+.quick-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.quick-heading h2 { margin:0; color:var(--os-hover); }
+#quickClose { border:0; background:var(--os-soft); color:var(--os-hover); border-radius:10px; font-size:1.5rem; cursor:pointer; padding:4px 12px; }
+#quickCourseHint { color:var(--os-muted); font-size:0.875rem; }
+#quickCourseDialog .course-form { display:flex; flex-direction:column; gap:12px; }
+#quickCourseDialog .course-form > * { box-sizing:border-box; max-width:100%; }
+#quickCourseDialog #cancelEditBtn { margin:0; }
+#quickDelete { margin-top:12px; background:#fff0f2; color:#a72e49; border:1px solid #efcbd3; border-radius:10px; padding:10px 16px; cursor:pointer; }
+#quickDelete[hidden] { display:none; }
+#quickCourseDialog button:disabled { opacity:.55; cursor:wait; }
+
+/* Import preview: reserve spacing and keep focus inside the field. */
+#importPreview { width:100%; min-width:850px; border-collapse:separate; border-spacing:10px 8px; }
+#importPreview td { padding:2px; }
+#importPreview input { width:100%; min-width:0 !important; margin:0; }
+#importPreview td:first-child { min-width:220px; }
+#importPreview td:nth-child(2),#importPreview td:nth-child(3),#importPreview td:nth-child(4) { width:90px; }
+#importPreview button { white-space:nowrap; }
+body #importPreview input:focus,body #importPreview input:focus-visible,body #importPeriodRows input:focus { outline:2px solid var(--os-primary); outline-offset:-2px; box-shadow:none; }
+#importCommitStatus { margin-top:12px; overflow-wrap:anywhere; color:var(--os-text); }
+
+#courseCustomColor[hidden]{display:none!important}
+#courseColorMode{max-width:100%;margin:8px 0}

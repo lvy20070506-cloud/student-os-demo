@@ -1,0 +1,22 @@
+/* Shared student shell; admin retains a distinct dark navigation */
+body.os-unified{margin:0;padding:0;background:var(--os-bg);color:var(--os-text);font-family:var(--os-font);line-height:1.55}
+.os-unified .app{display:flex;align-items:flex-start;min-height:100vh}
+.os-unified .app>main{flex:1 1 0;min-width:0;width:100%;max-width:1500px;margin:0 auto;padding:76px 36px 36px;background:transparent;box-shadow:none;border-radius:0;text-align:left}
+.os-unified .sidebar,.os-unified .os-sidebar{flex:0 0 238px;width:238px;position:sticky;top:0;height:100dvh;overflow:auto;background:var(--os-surface);border-right:1px solid var(--os-border);padding:28px 18px;display:flex;flex-direction:column;text-align:left}
+.os-unified .os-brand{display:flex;align-items:center;gap:10px;padding:8px;color:var(--os-primary);font-size:1.25rem;font-weight:800;text-decoration:none}
+.os-unified .os-brand small{display:block;font-size:0.6875rem;font-weight:500;color:var(--os-muted)}
+.os-unified .os-navtitle{margin:28px 10px 10px;color:var(--os-muted);font-size:0.75rem}
+.os-unified .sidebar nav,.os-unified .os-sidebar nav{display:grid;gap:5px;margin:0;overflow:visible}
+.os-unified .sidebar nav a,.os-unified .os-sidebar nav a{display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;color:var(--os-muted);font-size:0.875rem;text-decoration:none;white-space:normal}
+.os-unified nav a span{width:18px;text-align:center;flex-shrink:0}
+.os-unified .sidebar nav a:hover,.os-unified .sidebar nav a.active,.os-unified .os-sidebar nav a:hover,.os-unified .os-sidebar nav a.active{background:var(--os-soft);color:var(--os-hover);font-weight:700}
+.os-unified .os-sidefoot{margin-top:auto;padding:18px 10px;color:var(--os-muted);font-size:0.75rem}
+.os-unified .os-menu{display:none}
+.os-unified main>h1,.os-unified main>header h1{font-size:1.75rem;text-align:left;margin:0 0 12px;color:var(--os-text)}
+.os-unified main>header{text-align:left}.os-unified main>h2,.os-unified main>p{text-align:left}
+.os-unified #miniCalendar,.os-unified #assistant{scroll-margin-top:24px}
+body.os-admin #app>aside{background:var(--os-text);width:238px}body.os-admin main{padding-top:76px}
+@media(max-width:1050px){.os-unified .app>main{padding-inline:22px}}
+@media(max-width:760px){.os-unified .app{display:block}.os-unified .sidebar,.os-unified .os-sidebar{width:100%;height:auto;position:relative;padding:12px 16px;border-right:0;border-bottom:1px solid var(--os-border)}.os-unified .os-brand{padding-right:105px}.os-unified .os-menu{display:block;align-self:flex-start;margin-top:8px}.os-unified .sidebar nav,.os-unified .os-sidebar nav,.os-unified .os-navtitle,.os-unified .os-sidefoot{display:none}.os-unified .os-open nav{display:grid!important;margin-top:10px}.os-unified .app>main{padding:24px 14px 32px}.os-unified #studentOSLogout{position:absolute!important;top:12px!important;right:12px!important}.os-unified main>h1,.os-unified main>header h1{font-size:1.5rem}.os-unified .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.os-unified .timer-settings{grid-template-columns:1fr}body.os-admin #app{display:block}body.os-admin #app>aside{width:100%;height:auto;position:static}body.os-admin main{padding:20px 14px}}
+
+.os-unified .os-sidebar-toggle{position:fixed;top:14px;left:14px;z-index:1001;width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid var(--os-border);border-radius:10px;background:var(--os-surface);color:var(--os-primary);cursor:pointer}.os-unified :is(.sidebar,.os-sidebar){padding-top:66px}.os-unified .os-menu[hidden]{display:none!important}.os-unified.os-sidebar-collapsed :is(.sidebar,.os-sidebar){display:none!important}.os-sidebar-shade{display:none}.os-unified .app>main{transition:max-width .2s ease}.os-unified .heroicon svg{width:90px;height:90px;display:block}.os-unified .heroicon{flex-shrink:0}@media(max-width:760px){.os-unified .app>main,.os-layout>.os-page-frame>main{padding-top:76px!important}.os-unified :is(.sidebar,.os-sidebar){position:fixed!important;inset:0 auto 0 0;width:min(280px,85vw)!important;height:100dvh!important;z-index:1000;padding:66px 18px 18px!important}.os-unified.os-sidebar-mobile-open :is(.sidebar,.os-sidebar) nav{display:grid!important}.os-unified.os-sidebar-mobile-open .os-sidebar-shade{display:block;position:fixed;inset:0;background:#0006;z-index:999}.os-unified #studentOSLogout{position:fixed!important}.os-unified .heroicon{display:block}.os-unified .heroicon svg{width:48px;height:48px}}

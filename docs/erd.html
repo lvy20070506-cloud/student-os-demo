@@ -1,0 +1,223 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student OS｜資料庫 ERD（程式碼推導）</title><style>body{margin:0;background:#f5f1fb;color:#49326b;font:16px/1.7 system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:24px}nav a{display:inline-block;margin:0 18px 8px 0;color:#65419b}section{background:white;border:1px solid #d9cbea;border-radius:16px;padding:20px;overflow:auto}svg{display:block;width:100%;height:auto;min-width:760px}pre{white-space:pre-wrap;font:inherit}@media print{body{background:white}nav{display:none}svg{min-width:0}section{border:0;padding:0}}</style></head><body><div style="padding:12px;background:#eee9fa;color:#31264a">正式版架構參考；展示版使用本機模擬資料庫。</div><main><nav><a href="architecture.html">功能架構</a><a href="system-design.html">技術架構</a><a href="erd.html">資料庫 ERD</a></nav><h1>Student OS｜資料庫 ERD（程式碼推導）</h1><section><svg width="618pt" height="1094pt"
+ viewBox="0.00 0.00 617.59 1094.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1076)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-1076 599.59,-1076 599.59,18 -18,18"/>
+<!-- AUTH_USERS -->
+<g id="node1" class="node">
+<title>AUTH_USERS</title>
+<path fill="#f3edff" stroke="transparent" d="M318.59,-1058C318.59,-1058 178.59,-1058 178.59,-1058 172.59,-1058 166.59,-1052 166.59,-1046 166.59,-1046 166.59,-999 166.59,-999 166.59,-993 172.59,-987 178.59,-987 178.59,-987 318.59,-987 318.59,-987 324.59,-987 330.59,-993 330.59,-999 330.59,-999 330.59,-1046 330.59,-1046 330.59,-1052 324.59,-1058 318.59,-1058"/>
+<polygon fill="#f8f5ff" stroke="transparent" points="166.59,-987 166.59,-1058 330.59,-1058 330.59,-987 166.59,-987"/>
+<polygon fill="#e9ddfa" stroke="transparent" points="167.59,-1033.5 167.59,-1056.5 329.59,-1056.5 329.59,-1033.5 167.59,-1033.5"/>
+<text text-anchor="start" x="172.59" y="-1042.9" font-family="Noto Sans CJK TC" font-weight="bold" font-size="12.00" fill="#49326b">AUTH_USERS｜使用者帳號</text>
+<text text-anchor="start" x="172.59" y="-1018.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">uuid id PK</text>
+<text text-anchor="start" x="172.59" y="-995.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string email</text>
+<polygon fill="none" stroke="#a48ac9" points="166.59,-987 166.59,-1058 330.59,-1058 330.59,-987 166.59,-987"/>
+</g>
+<!-- COURSES -->
+<g id="node2" class="node">
+<title>COURSES</title>
+<path fill="#f3edff" stroke="transparent" d="M145.09,-924.5C145.09,-924.5 64.09,-924.5 64.09,-924.5 58.09,-924.5 52.09,-918.5 52.09,-912.5 52.09,-912.5 52.09,-704.5 52.09,-704.5 52.09,-698.5 58.09,-692.5 64.09,-692.5 64.09,-692.5 145.09,-692.5 145.09,-692.5 151.09,-692.5 157.09,-698.5 157.09,-704.5 157.09,-704.5 157.09,-912.5 157.09,-912.5 157.09,-918.5 151.09,-924.5 145.09,-924.5"/>
+<polygon fill="#f8f5ff" stroke="transparent" points="52.09,-692.5 52.09,-924.5 157.09,-924.5 157.09,-692.5 52.09,-692.5"/>
+<polygon fill="#e9ddfa" stroke="transparent" points="53.59,-900.5 53.59,-923.5 156.59,-923.5 156.59,-900.5 53.59,-900.5"/>
+<text text-anchor="start" x="58.59" y="-909.9" font-family="Noto Sans CJK TC" font-weight="bold" font-size="12.00" fill="#49326b">COURSES｜課程</text>
+<text text-anchor="start" x="58.59" y="-885.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">unknown id</text>
+<text text-anchor="start" x="58.59" y="-862.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">uuid user_id</text>
+<text text-anchor="start" x="58.59" y="-839.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string name</text>
+<text text-anchor="start" x="58.59" y="-816.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">int weekday</text>
+<text text-anchor="start" x="58.59" y="-793.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">int start_period</text>
+<text text-anchor="start" x="58.59" y="-770.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">int end_period</text>
+<text text-anchor="start" x="58.59" y="-747.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string classroom</text>
+<text text-anchor="start" x="58.59" y="-724.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string teacher</text>
+<text text-anchor="start" x="58.59" y="-701.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string color</text>
+<polygon fill="none" stroke="#a48ac9" points="52.09,-692.5 52.09,-924.5 157.09,-924.5 157.09,-692.5 52.09,-692.5"/>
+</g>
+<!-- AUTH_USERS&#45;&gt;COURSES -->
+<g id="edge1" class="edge">
+<title>AUTH_USERS&#45;&gt;COURSES</title>
+<path fill="none" stroke="#9076b5" d="M174.69,-980.55C169.92,-976.34 165.48,-971.82 161.59,-967 155.17,-959.05 149.44,-950.32 144.33,-941.17"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="184.82,-982.41 178.47,-990.13 176.93,-988.86 183.28,-981.14 184.82,-982.41"/>
+<polyline fill="none" stroke="#9076b5" points="182.42,-986.91 178.56,-983.73 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="180.96,-979.23 174.61,-986.96 173.07,-985.69 179.42,-977.96 180.96,-979.23"/>
+<polyline fill="none" stroke="#9076b5" points="178.56,-983.73 174.7,-980.56 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="140.59,-933.81 140.06,-922.85 138.32,-929.35 136.05,-924.89 136.05,-924.89 136.05,-924.89 138.32,-929.35 132.04,-926.93 140.59,-933.81 140.59,-933.81"/>
+<ellipse fill="none" stroke="#9076b5" cx="142.4" cy="-937.37" rx="4" ry="4"/>
+<text text-anchor="middle" x="171.59" y="-959" font-family="Noto Sans CJK TC" font-size="10.00">擁有</text>
+</g>
+<!-- TASKS -->
+<g id="node3" class="node">
+<title>TASKS</title>
+<path fill="#f3edff" stroke="transparent" d="M206.09,-630C206.09,-630 81.09,-630 81.09,-630 75.09,-630 69.09,-624 69.09,-618 69.09,-618 69.09,-410 69.09,-410 69.09,-404 75.09,-398 81.09,-398 81.09,-398 206.09,-398 206.09,-398 212.09,-398 218.09,-404 218.09,-410 218.09,-410 218.09,-618 218.09,-618 218.09,-624 212.09,-630 206.09,-630"/>
+<polygon fill="#f8f5ff" stroke="transparent" points="69.09,-398 69.09,-630 218.09,-630 218.09,-398 69.09,-398"/>
+<polygon fill="#e9ddfa" stroke="transparent" points="70.59,-606 70.59,-629 217.59,-629 217.59,-606 70.59,-606"/>
+<text text-anchor="start" x="107.09" y="-615.4" font-family="Noto Sans CJK TC" font-weight="bold" font-size="12.00" fill="#49326b">TASKS｜作業</text>
+<text text-anchor="start" x="75.59" y="-591.4" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">unknown id</text>
+<text text-anchor="start" x="75.59" y="-568.4" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">uuid user_id</text>
+<text text-anchor="start" x="75.59" y="-545.4" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">unknown course_id</text>
+<text text-anchor="start" x="75.59" y="-522.4" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string name</text>
+<text text-anchor="start" x="75.59" y="-499.4" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string course</text>
+<text text-anchor="start" x="75.59" y="-476.4" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">date deadline</text>
+<text text-anchor="start" x="75.59" y="-453.4" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">number estimated_time</text>
+<text text-anchor="start" x="75.59" y="-430.4" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">number actual_time</text>
+<text text-anchor="start" x="75.59" y="-407.4" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">boolean completed</text>
+<polygon fill="none" stroke="#a48ac9" points="69.09,-398 69.09,-630 218.09,-630 218.09,-398 69.09,-398"/>
+</g>
+<!-- AUTH_USERS&#45;&gt;TASKS -->
+<g id="edge2" class="edge">
+<title>AUTH_USERS&#45;&gt;TASKS</title>
+<path fill="none" stroke="#9076b5" d="M227.59,-977.58C222,-964.45 216.45,-949.86 212.59,-936 178.05,-812.25 192.52,-776.59 170.59,-650 170.48,-649.39 170.37,-648.78 170.27,-648.17"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="235.83,-983.94 226.66,-987.94 225.86,-986.11 235.03,-982.1 235.83,-983.94"/>
+<polyline fill="none" stroke="#9076b5" points="231.65,-986.86 229.64,-982.27 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="233.82,-979.36 224.66,-983.36 223.86,-981.53 233.02,-977.52 233.82,-979.36"/>
+<polyline fill="none" stroke="#9076b5" points="229.64,-982.27 227.64,-977.69 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="168.8,-640.02 171.46,-629.39 167.92,-635.1 167.03,-630.18 167.03,-630.18 167.03,-630.18 167.92,-635.1 162.61,-630.98 168.8,-640.02 168.8,-640.02"/>
+<ellipse fill="none" stroke="#9076b5" cx="169.51" cy="-643.96" rx="4" ry="4"/>
+<text text-anchor="middle" x="222.59" y="-806" font-family="Noto Sans CJK TC" font-size="10.00">擁有</text>
+</g>
+<!-- STUDY_LOGS -->
+<g id="node4" class="node">
+<title>STUDY_LOGS</title>
+<path fill="#f3edff" stroke="transparent" d="M206.59,-347C206.59,-347 80.59,-347 80.59,-347 74.59,-347 68.59,-341 68.59,-335 68.59,-335 68.59,-12 68.59,-12 68.59,-6 74.59,0 80.59,0 80.59,0 206.59,0 206.59,0 212.59,0 218.59,-6 218.59,-12 218.59,-12 218.59,-335 218.59,-335 218.59,-341 212.59,-347 206.59,-347"/>
+<polygon fill="#f8f5ff" stroke="transparent" points="68.59,0 68.59,-347 218.59,-347 218.59,0 68.59,0"/>
+<polygon fill="#e9ddfa" stroke="transparent" points="69.59,-322.5 69.59,-345.5 217.59,-345.5 217.59,-322.5 69.59,-322.5"/>
+<text text-anchor="start" x="74.59" y="-331.9" font-family="Noto Sans CJK TC" font-weight="bold" font-size="12.00" fill="#49326b">STUDY_LOGS｜學習紀錄</text>
+<text text-anchor="start" x="74.59" y="-307.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">unknown id</text>
+<text text-anchor="start" x="74.59" y="-284.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">uuid user_id</text>
+<text text-anchor="start" x="74.59" y="-261.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">unknown course_id</text>
+<text text-anchor="start" x="74.59" y="-238.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">unknown task_id</text>
+<text text-anchor="start" x="74.59" y="-215.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string course</text>
+<text text-anchor="start" x="74.59" y="-192.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">date study_date</text>
+<text text-anchor="start" x="74.59" y="-169.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">number duration</text>
+<text text-anchor="start" x="74.59" y="-146.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">number focus_level</text>
+<text text-anchor="start" x="74.59" y="-123.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string notes</text>
+<text text-anchor="start" x="74.59" y="-100.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">int break_duration</text>
+<text text-anchor="start" x="74.59" y="-77.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string timer_mode</text>
+<text text-anchor="start" x="74.59" y="-54.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">int pomodoro_count</text>
+<text text-anchor="start" x="74.59" y="-31.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">unknown start_time</text>
+<text text-anchor="start" x="74.59" y="-8.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">unknown end_time</text>
+<polygon fill="none" stroke="#a48ac9" points="68.59,0 68.59,-347 218.59,-347 218.59,0 68.59,0"/>
+</g>
+<!-- AUTH_USERS&#45;&gt;STUDY_LOGS -->
+<g id="edge3" class="edge">
+<title>AUTH_USERS&#45;&gt;STUDY_LOGS</title>
+<path fill="none" stroke="#9076b5" d="M252,-976.87C258.82,-873.72 270.08,-611.35 227.59,-398 225.39,-386.99 222.73,-375.82 219.71,-364.63"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="256.37,-986.26 246.39,-985.58 246.53,-983.59 256.5,-984.27 256.37,-986.26"/>
+<polyline fill="none" stroke="#9076b5" points="251.31,-986.92 251.65,-981.93 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="256.71,-981.27 246.73,-980.59 246.87,-978.6 256.84,-979.28 256.71,-981.27"/>
+<polyline fill="none" stroke="#9076b5" points="251.65,-981.93 251.99,-976.94 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="217.44,-356.68 219.02,-345.82 216.07,-351.87 214.69,-347.06 214.69,-347.06 214.69,-347.06 216.07,-351.87 210.37,-348.29 217.44,-356.68 217.44,-356.68"/>
+<ellipse fill="none" stroke="#9076b5" cx="218.54" cy="-360.52" rx="4" ry="4"/>
+<text text-anchor="middle" x="266.59" y="-653" font-family="Noto Sans CJK TC" font-size="10.00">擁有</text>
+</g>
+<!-- EXAMS -->
+<g id="node5" class="node">
+<title>EXAMS</title>
+<path fill="#f3edff" stroke="transparent" d="M377.09,-901.5C377.09,-901.5 292.09,-901.5 292.09,-901.5 286.09,-901.5 280.09,-895.5 280.09,-889.5 280.09,-889.5 280.09,-727.5 280.09,-727.5 280.09,-721.5 286.09,-715.5 292.09,-715.5 292.09,-715.5 377.09,-715.5 377.09,-715.5 383.09,-715.5 389.09,-721.5 389.09,-727.5 389.09,-727.5 389.09,-889.5 389.09,-889.5 389.09,-895.5 383.09,-901.5 377.09,-901.5"/>
+<polygon fill="#f8f5ff" stroke="transparent" points="280.09,-715.5 280.09,-901.5 389.09,-901.5 389.09,-715.5 280.09,-715.5"/>
+<polygon fill="#e9ddfa" stroke="transparent" points="281.59,-877.5 281.59,-900.5 388.59,-900.5 388.59,-877.5 281.59,-877.5"/>
+<text text-anchor="start" x="296.59" y="-886.9" font-family="Noto Sans CJK TC" font-weight="bold" font-size="12.00" fill="#49326b">EXAMS｜考試</text>
+<text text-anchor="start" x="286.59" y="-862.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">unknown id</text>
+<text text-anchor="start" x="286.59" y="-839.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">uuid user_id</text>
+<text text-anchor="start" x="286.59" y="-816.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string title</text>
+<text text-anchor="start" x="286.59" y="-793.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string course</text>
+<text text-anchor="start" x="286.59" y="-770.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">date exam_date</text>
+<text text-anchor="start" x="286.59" y="-747.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">string scope</text>
+<text text-anchor="start" x="286.59" y="-724.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">number progress</text>
+<polygon fill="none" stroke="#a48ac9" points="280.09,-715.5 280.09,-901.5 389.09,-901.5 389.09,-715.5 280.09,-715.5"/>
+</g>
+<!-- AUTH_USERS&#45;&gt;EXAMS -->
+<g id="edge4" class="edge">
+<title>AUTH_USERS&#45;&gt;EXAMS</title>
+<path fill="none" stroke="#9076b5" d="M266.4,-977.58C273.45,-960.21 281.89,-939.4 290.39,-918.44"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="267.6,-987.92 258.34,-984.16 259.09,-982.31 268.36,-986.07 267.6,-987.92"/>
+<polyline fill="none" stroke="#9076b5" points="262.59,-986.97 264.47,-982.33 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="269.48,-983.29 260.22,-979.53 260.97,-977.67 270.23,-981.43 269.48,-983.29"/>
+<polyline fill="none" stroke="#9076b5" points="264.47,-982.33 266.35,-977.7 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="293.44,-910.93 301.37,-903.35 295.32,-906.29 297.2,-901.66 297.2,-901.66 297.2,-901.66 295.32,-906.29 293.03,-899.97 293.44,-910.93 293.44,-910.93"/>
+<ellipse fill="none" stroke="#9076b5" cx="291.94" cy="-914.63" rx="4" ry="4"/>
+<text text-anchor="middle" x="284.59" y="-959" font-family="Noto Sans CJK TC" font-size="10.00">擁有</text>
+</g>
+<!-- DAILY_CHECKINS -->
+<g id="node6" class="node">
+<title>DAILY_CHECKINS</title>
+<path fill="#f3edff" stroke="transparent" d="M569.59,-936C569.59,-936 421.59,-936 421.59,-936 415.59,-936 409.59,-930 409.59,-924 409.59,-924 409.59,-693 409.59,-693 409.59,-687 415.59,-681 421.59,-681 421.59,-681 569.59,-681 569.59,-681 575.59,-681 581.59,-687 581.59,-693 581.59,-693 581.59,-924 581.59,-924 581.59,-930 575.59,-936 569.59,-936"/>
+<polygon fill="#f8f5ff" stroke="transparent" points="409.59,-681 409.59,-936 581.59,-936 581.59,-681 409.59,-681"/>
+<polygon fill="#e9ddfa" stroke="transparent" points="410.59,-911.5 410.59,-934.5 580.59,-934.5 580.59,-911.5 410.59,-911.5"/>
+<text text-anchor="start" x="415.59" y="-920.9" font-family="Noto Sans CJK TC" font-weight="bold" font-size="12.00" fill="#49326b">DAILY_CHECKINS｜每日狀態</text>
+<text text-anchor="start" x="415.59" y="-896.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">uuid id PK</text>
+<text text-anchor="start" x="415.59" y="-873.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">uuid user_id FK</text>
+<text text-anchor="start" x="415.59" y="-850.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">date checkin_date</text>
+<text text-anchor="start" x="415.59" y="-827.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">text mood</text>
+<text text-anchor="start" x="415.59" y="-804.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">int energy_level</text>
+<text text-anchor="start" x="415.59" y="-781.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">int stress_level</text>
+<text text-anchor="start" x="415.59" y="-758.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">int available_minutes</text>
+<text text-anchor="start" x="415.59" y="-735.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">text recommended_mode</text>
+<text text-anchor="start" x="415.59" y="-712.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">timestamptz created_at</text>
+<text text-anchor="start" x="415.59" y="-689.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">timestamptz updated_at</text>
+<polygon fill="none" stroke="#a48ac9" points="409.59,-681 409.59,-936 581.59,-936 581.59,-681 409.59,-681"/>
+</g>
+<!-- AUTH_USERS&#45;&gt;DAILY_CHECKINS -->
+<g id="edge5" class="edge">
+<title>AUTH_USERS&#45;&gt;DAILY_CHECKINS</title>
+<path fill="none" stroke="#9076b5" d="M331.39,-982.06C350.9,-971.07 371.22,-958.17 395.74,-937.77"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="325.93,-990.79 321.1,-982.04 322.85,-981.07 327.68,-989.82 325.93,-990.79"/>
+<polyline fill="none" stroke="#9076b5" points="322.64,-986.9 327.02,-984.48 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="330.31,-988.37 325.47,-979.62 327.22,-978.65 332.06,-987.41 330.31,-988.37"/>
+<polyline fill="none" stroke="#9076b5" points="327.02,-984.48 331.39,-982.06 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="401.81,-932.54 412.32,-929.43 405.6,-929.28 409.39,-926.02 409.39,-926.02 409.39,-926.02 405.6,-929.28 406.45,-922.61 401.81,-932.54 401.81,-932.54"/>
+<ellipse fill="none" stroke="#9076b5" cx="398.78" cy="-935.16" rx="4" ry="4"/>
+<text text-anchor="middle" x="383.59" y="-959" font-family="Noto Sans CJK TC" font-size="10.00">擁有</text>
+</g>
+<!-- COURSES&#45;&gt;TASKS -->
+<g id="edge6" class="edge">
+<title>COURSES&#45;&gt;TASKS</title>
+<path fill="none" stroke="#9076b5" d="M121.68,-679.27C123.06,-668.91 124.46,-658.43 125.85,-648.04"/>
+<ellipse fill="none" stroke="#9076b5" cx="120.47" cy="-688.35" rx="4" ry="4"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="126.09,-684.06 116.18,-682.73 116.44,-680.75 126.35,-682.07 126.09,-684.06"/>
+<polyline fill="none" stroke="#9076b5" points="121,-684.39 121.66,-679.43 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="126.92,-639.99 132.7,-630.67 127.58,-635.04 128.24,-630.08 128.24,-630.08 128.24,-630.08 127.58,-635.04 123.78,-629.48 126.92,-639.99 126.92,-639.99"/>
+<ellipse fill="none" stroke="#9076b5" cx="126.39" cy="-643.96" rx="4" ry="4"/>
+<text text-anchor="middle" x="145.59" y="-653" font-family="Noto Sans CJK TC" font-size="10.00">課程關聯</text>
+</g>
+<!-- COURSES&#45;&gt;STUDY_LOGS -->
+<g id="edge7" class="edge">
+<title>COURSES&#45;&gt;STUDY_LOGS</title>
+<path fill="none" stroke="#9076b5" d="M46.24,-706.94C34.82,-682.52 24.54,-655.96 18.59,-630 -4.48,-529.5 -7.42,-497.78 18.59,-398 27.42,-364.11 42.65,-329.92 59.51,-298.82"/>
+<ellipse fill="none" stroke="#9076b5" cx="50.18" cy="-715.13" rx="4" ry="4"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="52.52,-708.46 43.51,-712.8 42.64,-711 51.65,-706.66 52.52,-708.46"/>
+<polyline fill="none" stroke="#9076b5" points="48.45,-711.53 46.28,-707.02 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="63.56,-291.58 72.37,-285.05 66,-287.21 68.44,-282.85 68.44,-282.85 68.44,-282.85 66,-287.21 64.52,-280.65 63.56,-291.58 63.56,-291.58"/>
+<ellipse fill="none" stroke="#9076b5" cx="61.6" cy="-295.07" rx="4" ry="4"/>
+<text text-anchor="middle" x="38.59" y="-511.5" font-family="Noto Sans CJK TC" font-size="10.00">課程關聯</text>
+</g>
+<!-- TASKS&#45;&gt;STUDY_LOGS -->
+<g id="edge8" class="edge">
+<title>TASKS&#45;&gt;STUDY_LOGS</title>
+<path fill="none" stroke="#9076b5" d="M143.59,-384.72C143.59,-378.29 143.59,-371.77 143.59,-365.21"/>
+<ellipse fill="none" stroke="#9076b5" cx="143.59" cy="-393.93" rx="4" ry="4"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="148.59,-388.93 138.59,-388.93 138.59,-386.93 148.59,-386.93 148.59,-388.93"/>
+<polyline fill="none" stroke="#9076b5" points="143.59,-389.93 143.59,-384.93 "/>
+<polygon fill="#9076b5" stroke="#9076b5" points="143.59,-357.2 148.09,-347.2 143.59,-352.2 143.59,-347.2 143.59,-347.2 143.59,-347.2 143.59,-352.2 139.09,-347.2 143.59,-357.2 143.59,-357.2"/>
+<ellipse fill="none" stroke="#9076b5" cx="143.59" cy="-361.2" rx="4" ry="4"/>
+<text text-anchor="middle" x="163.59" y="-370" font-family="Noto Sans CJK TC" font-size="10.00">作業關聯</text>
+</g>
+</g>
+</svg>
+</section><pre>## 中文資料表對照
+
+| 資料表 | 中文名稱 |
+|---|---|
+| auth.users | 使用者帳號 |
+| student_os.courses | 課程 |
+| student_os.tasks | 作業 |
+| student_os.study_logs | 學習紀錄 |
+| student_os.exams | 考試 |
+| student_os.daily_checkins | 每日狀態 |
+
+## 驗證範圍
+
+- 此圖為程式碼推導的邏輯 ERD，並非線上資料庫匯出。除 daily_checkins 的建表 SQL 外，其他業務表的完整 DDL 未隨專案提供。unknown 表示型別未確認；其餘未有 DDL 的型別為程式用途推估。關聯線表示程式邏輯，不能視為已建立外鍵。
+- daily_checkins.sql 明確定義 user_id 外鍵至 auth.users.id、刪除級聯、主鍵 id、UNIQUE(user_id, checkin_date) 及 RLS 擁有者政策。
+- exams 以 course 文字記錄課程，未見 course_id 關聯。
+- study-timer-upgrade.sql 定義三個新增欄位 break_duration、timer_mode、pomodoro_count。
+- 可在 Supabase SQL Editor 執行 schema-check.sql 查詢欄位與 RLS；仍須另查 PK/FK 約束才能確認實體 ERD。</pre></main></body></html>

@@ -1,0 +1,246 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student OS｜系統技術架構圖</title><style>body{margin:0;background:#f5f1fb;color:#49326b;font:16px/1.7 system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:24px}nav a{display:inline-block;margin:0 18px 8px 0;color:#65419b}section{background:white;border:1px solid #d9cbea;border-radius:16px;padding:20px;overflow:auto}svg{display:block;width:100%;height:auto;min-width:760px}pre{white-space:pre-wrap;font:inherit}@media print{body{background:white}nav{display:none}svg{min-width:0}section{border:0;padding:0}}</style></head><body><div style="padding:12px;background:#eee9fa;color:#31264a">正式版架構參考；展示版使用本機模擬資料庫。</div><main><nav><a href="architecture.html">功能架構</a><a href="system-design.html">技術架構</a><a href="erd.html">資料庫 ERD</a></nav><h1>Student OS｜系統技術架構圖</h1><section><svg width="970pt" height="528pt"
+ viewBox="0.00 0.00 970.04 528.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 510)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-510 952.04,-510 952.04,18 -18,18"/>
+<!-- U -->
+<g id="node1" class="node">
+<title>U</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M498.5,-492C498.5,-492 425.5,-492 425.5,-492 419.5,-492 413.5,-486 413.5,-480 413.5,-480 413.5,-468 413.5,-468 413.5,-462 419.5,-456 425.5,-456 425.5,-456 498.5,-456 498.5,-456 504.5,-456 510.5,-462 510.5,-468 510.5,-468 510.5,-480 510.5,-480 510.5,-486 504.5,-492 498.5,-492"/>
+<text text-anchor="middle" x="462" y="-470.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">使用者瀏覽器</text>
+</g>
+<!-- H -->
+<g id="node2" class="node">
+<title>H</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M520.5,-416C520.5,-416 403.5,-416 403.5,-416 397.5,-416 391.5,-410 391.5,-404 391.5,-404 391.5,-392 391.5,-392 391.5,-386 397.5,-380 403.5,-380 403.5,-380 520.5,-380 520.5,-380 526.5,-380 532.5,-386 532.5,-392 532.5,-392 532.5,-404 532.5,-404 532.5,-410 526.5,-416 520.5,-416"/>
+<text text-anchor="middle" x="462" y="-394.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">HTML / CSS 操作介面</text>
+</g>
+<!-- U&#45;&gt;H -->
+<g id="edge1" class="edge">
+<title>U&#45;&gt;H</title>
+<path fill="none" stroke="#9076b5" d="M462,-455.84C462,-447.06 462,-436.16 462,-426.27"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="465.5,-426.07 462,-416.07 458.5,-426.07 465.5,-426.07"/>
+</g>
+<!-- L -->
+<g id="node3" class="node">
+<title>L</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M122,-340C122,-340 12,-340 12,-340 6,-340 0,-334 0,-328 0,-328 0,-316 0,-316 0,-310 6,-304 12,-304 12,-304 122,-304 122,-304 128,-304 134,-310 134,-316 134,-316 134,-328 134,-328 134,-334 128,-340 122,-340"/>
+<text text-anchor="middle" x="67" y="-318.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">login.html 帳號登入</text>
+</g>
+<!-- H&#45;&gt;L -->
+<g id="edge2" class="edge">
+<title>H&#45;&gt;L</title>
+<path fill="none" stroke="#9076b5" d="M391.43,-385.18C326.89,-374.18 228.84,-356.96 144,-340 143.9,-339.98 143.8,-339.96 143.7,-339.94"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="144.66,-336.56 134.16,-337.99 143.26,-343.42 144.66,-336.56"/>
+</g>
+<!-- A -->
+<g id="node4" class="node">
+<title>A</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M293.5,-340C293.5,-340 166.5,-340 166.5,-340 160.5,-340 154.5,-334 154.5,-328 154.5,-328 154.5,-316 154.5,-316 154.5,-310 160.5,-304 166.5,-304 166.5,-304 293.5,-304 293.5,-304 299.5,-304 305.5,-310 305.5,-316 305.5,-316 305.5,-328 305.5,-328 305.5,-334 299.5,-340 293.5,-340"/>
+<text text-anchor="middle" x="230" y="-318.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">auth&#45;guard.js 身分驗證</text>
+</g>
+<!-- H&#45;&gt;A -->
+<g id="edge3" class="edge">
+<title>H&#45;&gt;A</title>
+<path fill="none" stroke="#9076b5" d="M408.48,-379.93C374.23,-369.01 329.63,-354.78 293.57,-343.28"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="294.24,-339.82 283.65,-340.11 292.11,-346.49 294.24,-339.82"/>
+</g>
+<!-- B -->
+<g id="node5" class="node">
+<title>B</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M785,-340C785,-340 707,-340 707,-340 701,-340 695,-334 695,-328 695,-328 695,-316 695,-316 695,-310 701,-304 707,-304 707,-304 785,-304 785,-304 791,-304 797,-310 797,-316 797,-316 797,-328 797,-328 797,-334 791,-340 785,-340"/>
+<text text-anchor="middle" x="746" y="-318.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">boot.js 初始化</text>
+</g>
+<!-- H&#45;&gt;B -->
+<g id="edge4" class="edge">
+<title>H&#45;&gt;B</title>
+<path fill="none" stroke="#9076b5" d="M527.51,-379.93C574.98,-367.56 638.69,-350.96 685.06,-338.88"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="686.18,-342.2 694.97,-336.3 684.42,-335.43 686.18,-342.2"/>
+</g>
+<!-- S -->
+<g id="node8" class="node">
+<title>S</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M709,-188C709,-188 579,-188 579,-188 573,-188 567,-182 567,-176 567,-176 567,-164 567,-164 567,-158 573,-152 579,-152 579,-152 709,-152 709,-152 715,-152 721,-158 721,-164 721,-164 721,-176 721,-176 721,-182 715,-188 709,-188"/>
+<text text-anchor="middle" x="644" y="-166.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">study.js 學習紀錄與計時</text>
+</g>
+<!-- H&#45;&gt;S -->
+<g id="edge8" class="edge">
+<title>H&#45;&gt;S</title>
+<path fill="none" stroke="#9076b5" d="M478.69,-379.93C489.35,-368.81 503.33,-353.84 515,-340 556.5,-290.78 601.33,-230.18 625.69,-196.56"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="628.7,-198.37 631.71,-188.22 623.02,-194.27 628.7,-198.37"/>
+</g>
+<!-- E -->
+<g id="node9" class="node">
+<title>E</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M474.5,-340C474.5,-340 337.5,-340 337.5,-340 331.5,-340 325.5,-334 325.5,-328 325.5,-328 325.5,-316 325.5,-316 325.5,-310 331.5,-304 337.5,-304 337.5,-304 474.5,-304 474.5,-304 480.5,-304 486.5,-310 486.5,-316 486.5,-316 486.5,-328 486.5,-328 486.5,-334 480.5,-340 474.5,-340"/>
+<text text-anchor="middle" x="406" y="-318.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">extra.js 考試 / 分析 / 設定</text>
+</g>
+<!-- H&#45;&gt;E -->
+<g id="edge9" class="edge">
+<title>H&#45;&gt;E</title>
+<path fill="none" stroke="#9076b5" d="M449.01,-379.84C441.87,-370.4 432.89,-358.53 424.98,-348.07"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="427.74,-345.93 418.92,-340.07 422.16,-350.16 427.74,-345.93"/>
+</g>
+<!-- K -->
+<g id="node10" class="node">
+<title>K</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M534.5,-188C534.5,-188 427.5,-188 427.5,-188 421.5,-188 415.5,-182 415.5,-176 415.5,-176 415.5,-164 415.5,-164 415.5,-158 421.5,-152 427.5,-152 427.5,-152 534.5,-152 534.5,-152 540.5,-152 546.5,-158 546.5,-164 546.5,-164 546.5,-176 546.5,-176 546.5,-182 540.5,-188 534.5,-188"/>
+<text text-anchor="middle" x="481" y="-166.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">checkin.js 每日關懷</text>
+</g>
+<!-- H&#45;&gt;K -->
+<g id="edge10" class="edge">
+<title>H&#45;&gt;K</title>
+<path fill="none" stroke="#9076b5" d="M475.71,-379.66C483.31,-368.91 492.02,-354.44 496,-340 509.42,-291.31 498.14,-232.04 489.22,-198.2"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="492.48,-196.85 486.44,-188.15 485.73,-198.72 492.48,-196.85"/>
+</g>
+<!-- AU -->
+<g id="node11" class="node">
+<title>AU</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M273,-264C273,-264 187,-264 187,-264 181,-264 175,-258 175,-252 175,-252 175,-240 175,-240 175,-234 181,-228 187,-228 187,-228 273,-228 273,-228 279,-228 285,-234 285,-240 285,-240 285,-252 285,-252 285,-258 279,-264 273,-264"/>
+<text text-anchor="middle" x="230" y="-242.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">Supabase Auth</text>
+</g>
+<!-- L&#45;&gt;AU -->
+<g id="edge11" class="edge">
+<title>L&#45;&gt;AU</title>
+<path fill="none" stroke="#9076b5" d="M114.06,-299.63C135.74,-289.79 161.41,-278.14 183.07,-268.31"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="112.46,-296.52 104.81,-303.84 115.36,-302.89 112.46,-296.52"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="184.74,-271.39 192.4,-264.07 181.85,-265.02 184.74,-271.39"/>
+</g>
+<!-- A&#45;&gt;AU -->
+<g id="edge12" class="edge">
+<title>A&#45;&gt;AU</title>
+<path fill="none" stroke="#9076b5" d="M230,-293.63C230,-287.28 230,-280.53 230,-274.2"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="226.5,-293.84 230,-303.84 233.5,-293.84 226.5,-293.84"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="233.5,-274.07 230,-264.07 226.5,-274.07 233.5,-274.07"/>
+</g>
+<!-- C -->
+<g id="node6" class="node">
+<title>C</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M861,-188C861,-188 753,-188 753,-188 747,-188 741,-182 741,-176 741,-176 741,-164 741,-164 741,-158 747,-152 753,-152 753,-152 861,-152 861,-152 867,-152 873,-158 873,-164 873,-164 873,-176 873,-176 873,-182 867,-188 861,-188"/>
+<text text-anchor="middle" x="807" y="-166.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">cloud.js 雲端資料層</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge5" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#9076b5" d="M722.13,-303.87C699.17,-285.22 670.25,-254.51 687,-228 697.39,-211.56 713.95,-199.77 731.49,-191.35"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="733.01,-194.5 740.72,-187.24 730.16,-188.11 733.01,-194.5"/>
+</g>
+<!-- D -->
+<g id="node7" class="node">
+<title>D</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M905.5,-264C905.5,-264 708.5,-264 708.5,-264 702.5,-264 696.5,-258 696.5,-252 696.5,-252 696.5,-240 696.5,-240 696.5,-234 702.5,-228 708.5,-228 708.5,-228 905.5,-228 905.5,-228 911.5,-228 917.5,-234 917.5,-240 917.5,-240 917.5,-252 917.5,-252 917.5,-258 911.5,-264 905.5,-264"/>
+<text text-anchor="middle" x="807" y="-242.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">dashboard.js / tasks.js / schedule.js</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge6" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#9076b5" d="M760.15,-303.84C767.92,-294.4 777.71,-282.53 786.33,-272.07"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="789.27,-274.01 792.93,-264.07 783.87,-269.56 789.27,-274.01"/>
+</g>
+<!-- LS -->
+<g id="node14" class="node">
+<title>LS</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M874.5,-112C874.5,-112 739.5,-112 739.5,-112 733.5,-112 727.5,-106 727.5,-100 727.5,-100 727.5,-88 727.5,-88 727.5,-82 733.5,-76 739.5,-76 739.5,-76 874.5,-76 874.5,-76 880.5,-76 886.5,-82 886.5,-88 886.5,-88 886.5,-100 886.5,-100 886.5,-106 880.5,-112 874.5,-112"/>
+<text text-anchor="middle" x="807" y="-90.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">localStorage 快取與備份</text>
+</g>
+<!-- B&#45;&gt;LS -->
+<g id="edge20" class="edge">
+<title>B&#45;&gt;LS</title>
+<path fill="none" stroke="#9076b5" d="M797.37,-320.47C840.01,-316.97 898.3,-304.42 928,-264 949.07,-235.32 906.85,-159.18 901,-152 889.31,-137.65 872.99,-125.99 857.23,-117.05"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="858.51,-113.76 848.05,-112.09 855.18,-119.92 858.51,-113.76"/>
+</g>
+<!-- API -->
+<g id="node12" class="node">
+<title>API</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M602,-112C602,-112 524,-112 524,-112 518,-112 512,-106 512,-100 512,-100 512,-88 512,-88 512,-82 518,-76 524,-76 524,-76 602,-76 602,-76 608,-76 614,-82 614,-88 614,-88 614,-100 614,-100 614,-106 608,-112 602,-112"/>
+<text text-anchor="middle" x="563" y="-90.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">Supabase API</text>
+</g>
+<!-- C&#45;&gt;API -->
+<g id="edge14" class="edge">
+<title>C&#45;&gt;API</title>
+<path fill="none" stroke="#9076b5" d="M741.06,-149C704.54,-137.93 659.47,-124.26 623.81,-113.44"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="740.13,-152.38 750.72,-151.93 742.16,-145.68 740.13,-152.38"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="624.6,-110.03 614.02,-110.47 622.57,-116.72 624.6,-110.03"/>
+</g>
+<!-- C&#45;&gt;LS -->
+<g id="edge19" class="edge">
+<title>C&#45;&gt;LS</title>
+<path fill="none" stroke="#9076b5" d="M807,-141.63C807,-135.28 807,-128.53 807,-122.2"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="803.5,-141.84 807,-151.84 810.5,-141.84 803.5,-141.84"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="810.5,-122.07 807,-112.07 803.5,-122.07 810.5,-122.07"/>
+</g>
+<!-- D&#45;&gt;C -->
+<g id="edge7" class="edge">
+<title>D&#45;&gt;C</title>
+<path fill="none" stroke="#9076b5" d="M807,-227.84C807,-219.06 807,-208.16 807,-198.27"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="810.5,-198.07 807,-188.07 803.5,-198.07 810.5,-198.07"/>
+</g>
+<!-- D&#45;&gt;LS -->
+<g id="edge21" class="edge">
+<title>D&#45;&gt;LS</title>
+<path fill="none" stroke="#9076b5" d="M851.36,-222.14C863.91,-213.3 876.05,-201.9 883,-188 890.16,-173.69 890.16,-166.31 883,-152 876.05,-138.1 863.91,-126.7 851.36,-117.86"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="849.09,-219.44 842.65,-227.86 852.93,-225.29 849.09,-219.44"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="852.93,-114.71 842.65,-112.14 849.09,-120.56 852.93,-114.71"/>
+</g>
+<!-- S&#45;&gt;API -->
+<g id="edge15" class="edge">
+<title>S&#45;&gt;API</title>
+<path fill="none" stroke="#9076b5" d="M617.79,-145.06C608.6,-136.66 598.27,-127.22 589.08,-118.83"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="615.47,-147.68 625.21,-151.84 620.19,-142.51 615.47,-147.68"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="591.43,-116.23 581.68,-112.07 586.71,-121.4 591.43,-116.23"/>
+</g>
+<!-- S&#45;&gt;LS -->
+<g id="edge22" class="edge">
+<title>S&#45;&gt;LS</title>
+<path fill="none" stroke="#9076b5" d="M691.06,-147.63C712.74,-137.79 738.41,-126.14 760.07,-116.31"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="689.46,-144.52 681.81,-151.84 692.36,-150.89 689.46,-144.52"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="761.74,-119.39 769.4,-112.07 758.85,-113.02 761.74,-119.39"/>
+</g>
+<!-- E&#45;&gt;AU -->
+<g id="edge13" class="edge">
+<title>E&#45;&gt;AU</title>
+<path fill="none" stroke="#9076b5" d="M355.89,-299.93C332.16,-289.95 303.87,-278.06 280.13,-268.08"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="354.6,-303.19 365.18,-303.84 357.32,-296.73 354.6,-303.19"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="281.17,-264.72 270.6,-264.07 278.46,-271.17 281.17,-264.72"/>
+</g>
+<!-- E&#45;&gt;API -->
+<g id="edge16" class="edge">
+<title>E&#45;&gt;API</title>
+<path fill="none" stroke="#9076b5" d="M397.01,-293.98C386.88,-258.04 375.38,-194.18 405,-152 426.81,-120.94 467.29,-106.73 501.81,-100.26"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="393.72,-295.17 399.93,-303.75 400.43,-293.17 393.72,-295.17"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="502.56,-103.69 511.83,-98.57 501.39,-96.78 502.56,-103.69"/>
+</g>
+<!-- K&#45;&gt;API -->
+<g id="edge17" class="edge">
+<title>K&#45;&gt;API</title>
+<path fill="none" stroke="#9076b5" d="M507.53,-145.06C516.84,-136.66 527.29,-127.22 536.59,-118.83"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="505.1,-142.54 500.02,-151.84 509.79,-147.74 505.1,-142.54"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="539.01,-121.37 544.08,-112.07 534.32,-116.17 539.01,-121.37"/>
+</g>
+<!-- K&#45;&gt;LS -->
+<g id="edge23" class="edge">
+<title>K&#45;&gt;LS</title>
+<path fill="none" stroke="#9076b5" d="M556.54,-151.85C605.93,-140.64 670.54,-125.98 721.77,-114.35"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="555.56,-148.49 546.58,-154.11 557.11,-155.31 555.56,-148.49"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="722.85,-117.69 731.83,-112.06 721.3,-110.86 722.85,-117.69"/>
+</g>
+<!-- DB -->
+<g id="node13" class="node">
+<title>DB</title>
+<path fill="#f3edff" stroke="#a48ac9" d="M633,-36C633,-36 493,-36 493,-36 487,-36 481,-30 481,-24 481,-24 481,-12 481,-12 481,-6 487,0 493,0 493,0 633,0 633,0 639,0 645,-6 645,-12 645,-12 645,-24 645,-24 645,-30 639,-36 633,-36"/>
+<text text-anchor="middle" x="563" y="-14.9" font-family="Noto Sans CJK TC" font-size="12.00" fill="#49326b">PostgreSQL / student_os</text>
+</g>
+<!-- API&#45;&gt;DB -->
+<g id="edge18" class="edge">
+<title>API&#45;&gt;DB</title>
+<path fill="none" stroke="#9076b5" d="M563,-65.63C563,-59.28 563,-52.53 563,-46.2"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="559.5,-65.84 563,-75.84 566.5,-65.84 559.5,-65.84"/>
+<polygon fill="#9076b5" stroke="#9076b5" points="566.5,-46.07 563,-36.07 559.5,-46.07 566.5,-46.07"/>
+</g>
+</g>
+</svg>
+</section><pre>- `cloud.js` 讀取四張業務資料表，並負責課程與作業寫入。
+- `study.js`、`extra.js`、`checkin.js` 各自透過 Supabase client 存取資料。
+- 本機儲存包含課程與作業快取、節次、計時狀態、關懷視窗偏好；boot.js 也會更新舊版全域快取鍵。
+- 分析與建議由 JavaScript 規則計算，未見外部生成式 AI 呼叫。
+- SQL 檔案需在 Supabase SQL Editor 執行；本圖不代表已驗證線上部署或權限。</pre></main></body></html>

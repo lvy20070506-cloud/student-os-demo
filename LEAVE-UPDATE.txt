@@ -1,0 +1,4 @@
+Student OS 2.4
+先在 Supabase SQL Editor 執行 leave-setup.sql（依賴原本 admin-member-upgrade.sql 的 member_active 函式）。
+再更新網站全部檔案。請假為個人紀錄，不是校方核准。每天一筆，可編輯或刪除；補課清單與請假同一資料表，以 JSON 儲存。首頁顯示已到日期的補課清單。課表可選擇查看日期，固定課表不變。
+目前未整合智慧助手、作業轉換、學習分析及每日狀態建議；新增介面為繁體中文。未進行實際雲端或瀏覽器測試。

@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>我的課表｜Student OS</title>
+<link href="schedule.css" rel="stylesheet"/>
+<script src="demo-db.js"></script>
+<script defer="" src="auth-guard.js"></script>
+<link href="extra.css" rel="stylesheet"/><style>
+/* Shared authenticated layout; loaded after page-specific CSS. */
+.os-layout { margin:0; padding:0; background:var(--os-bg); font-family:system-ui,-apple-system,"Microsoft JhengHei",sans-serif; }
+.os-layout *, .os-layout *::before, .os-layout *::after { box-sizing:border-box; }
+.os-layout > .app { display:flex; align-items:flex-start; min-height:100vh; }
+.os-sidebar { flex:0 0 238px; width:238px; height:100vh; height:100dvh; position:sticky; top:0; overflow-y:auto; background:var(--os-surface); border-right:1px solid var(--os-border); padding:30px 18px; display:flex; flex-direction:column; text-align:left; color:var(--os-muted); }
+.os-sidebar a { text-decoration:none; }
+.os-brand { display:flex; gap:12px; align-items:center; font-size:20px; font-weight:800; color:var(--os-hover); padding:7px; }
+.os-brand small { display:block; font-size:11px; font-weight:500; color:var(--os-muted); margin-top:4px; }
+.os-navtitle { color:var(--os-muted); font-size:12px; margin:42px 12px 12px; }
+.os-sidebar nav { display:grid; gap:7px; }
+.os-sidebar nav a { display:flex; gap:12px; align-items:center; padding:14px 13px; border-radius:12px; color:var(--os-muted); font-size:14px; line-height:1.5; }
+.os-sidebar nav a span { width:18px; text-align:center; flex-shrink:0; }
+.os-sidebar nav a:hover,.os-sidebar nav a.active { background:var(--os-soft); color:var(--os-hover); font-weight:700; }
+.os-sidebar nav a:focus-visible,.os-menu:focus-visible { outline:2px solid var(--os-accent,var(--os-primary)); outline-offset:2px; }
+.os-sidefoot { margin-top:auto; padding:20px 12px 12px; font-size:12px; color:var(--os-muted); }
+.os-sidebar .os-menu { display:none; }
+.os-layout > .app > main { flex:1 1 0; min-width:0; width:100%; max-width:1500px; margin:0 auto; padding:76px 36px 36px; }
+.os-schedule > .app > main.container,.os-tasks > .app > main.container { background:transparent; box-shadow:none; border-radius:0; }
+.os-schedule .schedule-section { overflow-x:auto; }
+.os-schedule .weekly-table { min-width:700px; }
+.os-study .stats { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.os-layout #calendar,.os-layout #assistant { scroll-margin-top:80px; }
+@media(max-width:1050px) { .os-layout > .app > main { padding-inline:22px; } .os-study .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:760px) {
+ .os-layout > .app { display:block; }
+ .os-sidebar { width:100%; height:auto; position:relative; padding:12px 16px; border-right:0; border-bottom:1px solid var(--os-border); }
+ .os-brand { padding-right:105px; font-size:18px; }
+ .os-sidebar .os-menu { display:block; align-self:flex-start; background:var(--os-soft); color:var(--os-hover); border:0; border-radius:9px; padding:9px 12px; margin-top:10px; font:inherit; cursor:pointer; }
+ .os-sidebar nav,.os-sidebar .os-navtitle,.os-sidebar .os-sidefoot { display:none; }
+ .os-sidebar.os-open nav { display:grid; margin-top:10px; }
+ .os-layout > .app > main { padding:24px 14px 30px; }
+ .os-layout #studentOSLogout { position:absolute !important; top:12px !important; right:12px !important; }
+ .os-study .timer-settings { grid-template-columns:1fr; }
+}
+
+.os-layout > .os-page-frame { display:flex; align-items:flex-start; min-height:100vh; }
+.os-layout > .os-page-frame > main { flex:1 1 0; min-width:0; width:100%; max-width:1500px; margin:0 auto; padding:76px 36px 36px; background:transparent; box-shadow:none; }
+@media(max-width:760px){.os-layout > .os-page-frame{display:block}.os-layout > .os-page-frame > main{padding:24px 14px 30px}}
+</style><link href="theme.css" rel="stylesheet"/>
+<link href="layout.css" rel="stylesheet"/>
+<link href="components.css" rel="stylesheet"/>
+<script defer="" src="ui.js"></script>
+<script src="preferences.js"></script>
+<link href="preferences.css" rel="stylesheet"/>
+<link href="color-picker.css" rel="stylesheet"/>
+<script defer="" src="color-picker.js"></script>
+<link href="leave.css" rel="stylesheet"/><script defer="" src="leave.js"></script><link href="learning-preference.css" rel="stylesheet"/><script src="learning-preference.js"></script></head>
+<body class="os-unified os-layout os-schedule os-sidebar-collapsed" data-page="schedule"><div class="app os-page-frame"><aside class="os-sidebar" id="osSidebar"></aside>
+<main class="container">
+<h1>🎓 Student OS</h1>
+<h2>📅 我的課表管理</h2>
+<p>打造屬於自己的大學課表！</p>
+<section class="settings-section" id="importSchedule"><h2>智慧匯入課表</h2><p>上傳 CSV、Excel、PDF 或圖片，確認辨識結果後再新增課程。</p><input id="importFile" type="file" accept=".csv,.xlsx,.xls,.pdf,.jpg,.jpeg,.png,.webp"/><button type="button" id="importRead" disabled>辨識課表</button> <button type="button" id="importTemplate">下載 CSV 範本</button><p id="importStatus" role="status"></p><p>建議欄位：課程名稱、星期、開始節次、結束節次、教室、老師。圖片與 PDF 若無法辨識欄位，可手動修正。</p><div id="importTextArea" hidden><label for="importText">辨識文字（可修正為每列一門課、逗號分隔）</label><textarea id="importText" rows="6" style="width:100%"></textarea><button type="button" id="importParse">重新解析文字</button></div><div id="importPeriods" hidden><h3>辨識節次時間（請確認）</h3><label><input type="checkbox" id="importUsePeriods"/> 同步採用下列節次時間（會影響既有課程）</label><div id="importPeriodRows"></div></div><div style="overflow:auto"><table id="importPreview" hidden><thead><tr><th>課程名稱</th><th>星期（1–7）</th><th>開始節次</th><th>結束節次</th><th>教室</th><th>老師</th><th>操作</th></tr></thead><tbody></tbody></table></div><button type="button" id="importAdd" disabled>新增預覽列</button> <button type="button" id="importCommit" disabled>確認並匯入課表</button><p id="importCommitStatus" role="status" aria-live="polite"></p></section><section class="settings-section">
+<h2>⚙️ 自訂上課節次</h2>
+<p>依照學校的時間，自行設定每節課。</p>
+<div id="periodList"></div>
+<div class="actions">
+<button id="addPeriodBtn" type="button">
+          ＋ 新增節次
+        </button>
+<button id="savePeriodsBtn" type="button">
+          💾 儲存時間設定
+        </button>
+</div>
+</section>
+<section class="course-section">
+<h2 data-os-i18n="新增課程">📚 新增課程</h2>
+<p>建立自己的課程，讓課表更加完整！</p>
+<div class="course-form">
+<span data-os-static=""> 課程名稱 </span>
+<input id="courseName" placeholder="請輸入課程名稱" type="text"/>
+<span data-os-static=""> 上課星期 </span>
+<select id="courseDay">
+<option data-os-i18n="請選擇星期" value="">請選擇星期</option>
+<option data-os-i18n="星期一" value="1">星期一</option>
+<option data-os-i18n="星期二" value="2">星期二</option>
+<option data-os-i18n="星期三" value="3">星期三</option>
+<option data-os-i18n="星期四" value="4">星期四</option>
+<option data-os-i18n="星期五" value="5">星期五</option>
+<option data-os-i18n="星期六" value="6">星期六</option>
+<option data-os-i18n="星期日" value="7">星期日</option>
+</select>
+<span data-os-static=""> 開始節次 </span>
+<select id="courseStart">
+<option value="">請選擇開始節次</option>
+</select>
+<span data-os-static=""> 結束節次 </span>
+<select id="courseEnd">
+<option value="">請選擇結束節次</option>
+</select>
+<span data-os-static=""> 上課教室 </span>
+<input id="courseRoom" placeholder="上課教室（選填）" type="text"/>
+<span data-os-static=""> 授課老師 </span>
+<input id="courseTeacher" placeholder="授課老師（選填）" type="text"/>
+<span data-os-static=""> 課程顏色 </span>
+<div class="color-picker">
+<label for="courseColor">🎨 課程顏色：</label>
+<label for="courseColorMode">配色模式</label><select id="courseColorMode"><option value="theme">跟隨系統主題（預設）</option><option value="custom">自訂課程顏色</option></select><div id="courseCustomColor"><input id="courseColor" type="color" value="#b8a4f5"/></div>
+</div>
+<!-- 新增按鈕 -->
+<button data-os-i18n="新增課程" id="addCourseBtn" type="button">
+      ＋ 新增課程
+    </button>
+<button data-os-i18n="取消編輯" hidden="" id="cancelEditBtn" type="button">
+      ✖ 取消編輯
+    </button>
+</div>
+</section>
+<section class="schedule-section">
+<h2 data-os-i18n="我的每週課表">🗓️ 我的每週課表</h2><button class="leave-btn" data-os-i18n="請假登記／編輯" onclick="window.osLeave.open()" type="button">請假登記／編輯</button><label><span data-os-static="">查看請假日期 </span><input id="leaveViewDate" type="date"/></label>
+<button type="button" id="allCourseTheme">全部套用系統主題</button><p>點擊空白格新增課程，或點擊已有課程直接編輯。</p>
+<div class="schedule-scroll">
+<div id="weeklySchedule"></div>
+</div>
+</section>
+<section class="course-list-section">
+<h2 data-os-i18n="我的課程清單">📚 我的課程清單</h2>
+<p>管理已新增的課程，方便查看與調整。</p>
+<div id="courseList"></div>
+</section>
+</main></div>
+<dialog aria-labelledby="quickCourseTitle" id="quickCourseDialog">
+<div class="quick-heading"><h2 data-os-i18n="新增課程" id="quickCourseTitle">新增課程</h2><button aria-label="關閉" id="quickClose" type="button">×</button></div>
+<p id="quickCourseHint"></p><div id="quickCourseBody"></div>
+<div class="quick-actions"><button hidden="" id="quickDelete" type="button">刪除課程</button></div>
+</dialog>
+<script src="cloud.js"></script>
+<script src="schedule-import.js"></script>
+<script src="boot.js"></script>
+<script defer="" src="dialog-close.js"></script></body>
+</html>

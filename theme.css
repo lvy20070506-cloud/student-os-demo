@@ -1,0 +1,2 @@
+/* Student OS shared design tokens */
+:root{--os-primary:#6f59a5;--os-hover:#594485;--os-soft:#ede7f6;--os-bg:#f6f4fa;--os-surface:#fff;--os-text:#352c49;--os-muted:#716580;--os-border:#e4ddec;--os-danger:#a63e54;--os-success:#397554;--os-radius:16px;--os-shadow:0 4px 18px #352c4909;--os-font:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}

@@ -1,0 +1,1 @@
+先在 Supabase SQL Editor 執行 admin-pagination.sql，再部署完整網站。會員每頁10筆。設定頁新增密碼顯示按鈕，補齊日文與簡體中文設定項目。其他語言與動態內容仍可能缺少翻譯。
