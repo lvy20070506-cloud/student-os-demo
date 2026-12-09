@@ -23,14 +23,14 @@
 <a class="brand" href="index.html">🎓 <span>Student OS<small>Your Pace. Your Plan.</small></span></a>
 <div class="navtitle" data-os-i18n="學習工作區">學習工作區</div>
 <nav>
-<a class="active" data-os-i18n="首頁" href="index.html">⌂　首頁</a>
-<a data-os-i18n="我的課表" href="schedule.html">▦　我的課表</a>
-<a data-os-i18n="作業管理" href="tasks.html">☑　作業管理</a>
-<a data-os-i18n="近期行程" href="#calendar">▤　近期行程</a>
-<a data-os-i18n="學習紀錄" href="study.html">◷　學習紀錄</a>
-<a data-os-i18n="考試管理" href="exams.html">◇　考試管理</a><a data-os-i18n="學習分析" href="analysis.html">▥　學習分析</a><a data-os-i18n="智慧學習助手" href="analysis.html#assistant">✧　智慧學習助手</a><a data-os-i18n="個人設定" href="settings.html">⚙　個人設定</a>
+<a class="active" data-os-i18n="首頁" data-os-prefix="⌂　" href="index.html">⌂　首頁</a>
+<a data-os-i18n="我的課表" data-os-prefix="▦　" href="schedule.html">▦　我的課表</a>
+<a data-os-i18n="作業管理" data-os-prefix="☑　" href="tasks.html">☑　作業管理</a>
+<a data-os-i18n="近期行程" data-os-prefix="▤　" href="#calendar">▤　近期行程</a>
+<a data-os-i18n="學習紀錄" data-os-prefix="◷　" href="study.html">◷　學習紀錄</a>
+<a data-os-i18n="考試管理" data-os-prefix="◇　" href="exams.html">◇　考試管理</a><a data-os-i18n="學習分析" data-os-prefix="▥　" href="analysis.html">▥　學習分析</a><a data-os-i18n="智慧學習助手" data-os-prefix="✧　" href="analysis.html#assistant">✧　智慧學習助手</a><a data-os-i18n="個人設定" data-os-prefix="⚙　" href="settings.html">⚙　個人設定</a>
 </nav>
-<div class="sidefoot" data-os-i18n="讓學習計畫適應學生">💜 讓學習計畫適應學生</div>
+<div class="sidefoot" data-os-i18n="讓學習計畫適應學生" data-os-prefix="💜 ">💜 讓學習計畫適應學生</div>
 </aside>
 <main>
 <header class="top">
@@ -42,18 +42,15 @@
 </header>
 <section class="hero">
 <div>
-<div class="eyebrow">WELCOME BACK ✨</div>
+<div class="eyebrow" data-os-i18n="歡迎回來" data-os-suffix=" ✨">歡迎回來 ✨</div>
 <h2 data-os-i18n="今天也按照自己的步調前進吧！">今天也按照自己的步調前進吧！</h2>
-<p style="font-style: italic; line-height: 1.8; color:var(--os-muted); margin-top: 14px; font-weight: 500; overflow-wrap: break-word;">
-              More than managing your studies, we care about how you feel.
-            </p>
 <p data-os-i18n="不只管理你的學習，也在乎今天的你。" style="margin-top: 8px; color:var(--os-muted); font-size: 0.95em; line-height: 1.7;">
               不只管理你的學習，也在乎今天的你。
             </p>
 </div>
-<span class="heroicon" aria-hidden="true"><svg viewBox="0 0 110 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M55 92 Q53 60 56 35 M32 92 H80"/><path d="M55 65 Q17 65 14 34 Q48 29 55 65Z" fill="currentColor" fill-opacity=".20"/><path d="M56 48 Q57 13 94 13 Q95 46 56 48Z" fill="currentColor" fill-opacity=".35"/><path d="M28 44 L55 65 M79 26 L56 48"/></svg></span>
+<span aria-hidden="true" class="heroicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 110 110"><path d="M55 92 Q53 60 56 35 M32 92 H80"></path><path d="M55 65 Q17 65 14 34 Q48 29 55 65Z" fill="currentColor" fill-opacity=".20"></path><path d="M56 48 Q57 13 94 13 Q95 46 56 48Z" fill="currentColor" fill-opacity=".35"></path><path d="M28 44 L55 65 M79 26 L56 48"></path></svg></span>
 </section>
-<section class="panel" hidden="" id="adminAnnouncements"><h3 data-os-i18n="系統公告">📢 系統公告</h3></section><section class="dc-card" data-checkin="home"></section><section class="panel" id="leaveFollowups"></section><section class="stats">
+<section class="panel" hidden="" id="adminAnnouncements"><h3 data-os-i18n="系統公告" data-os-prefix="📢 ">📢 系統公告</h3></section><section class="dc-card" data-checkin="home"></section><section class="panel" id="leaveFollowups"></section><section class="stats">
 <article class="stat">
 <span data-os-i18n="待完成作業">待完成作業</span><strong id="pendingCount">—</strong><small data-os-i18n="來自你的作業管理">來自你的作業管理</small>
 </article>
@@ -67,12 +64,12 @@
 <span data-os-i18n="累積學習時間">累積學習時間</span><strong id="studyHours">—</strong><small data-os-i18n="依雲端學習紀錄">依雲端學習紀錄</small>
 </article>
 </section>
-<section class="panel" id="miniCalendar"><h3 data-os-i18n="行事曆">🗓️ 行事曆</h3><div data-os-i18n="正在讀取行事曆…" id="calStatus" role="status">正在讀取行事曆…</div><div id="calApp"></div></section><div class="warning" hidden="" id="dataWarning"></div>
+<section class="panel" id="miniCalendar"><h3 data-os-i18n="行事曆" data-os-prefix="🗓️ ">🗓️ 行事曆</h3><div data-os-i18n="正在讀取行事曆…" id="calStatus" role="status">正在讀取行事曆…</div><div id="calApp"></div></section><div class="warning" hidden="" id="dataWarning"></div>
 <div class="columns">
 <section class="panel">
 <div class="panelhead">
 <div>
-<h3 data-os-i18n="今日課程">📚 今日課程</h3>
+<h3 data-os-i18n="今日課程" data-os-prefix="📚 ">📚 今日課程</h3>
 <p data-os-i18n="根據原本課表與自訂節次顯示">根據原本課表與自訂節次顯示</p>
 </div>
 <a data-os-i18n="管理課表 →" href="schedule.html">管理課表 →</a>
@@ -82,10 +79,10 @@
 <section class="panel">
 <div class="panelhead">
 <div>
-<h3 data-os-i18n="近期作業">📌 近期作業</h3>
+<h3 data-os-i18n="近期作業" data-os-prefix="📌 ">📌 近期作業</h3>
 <p data-os-i18n="優先顯示未完成且接近截止的作業">優先顯示未完成且接近截止的作業</p>
 </div>
-<a href="tasks.html">管理作業 →</a>
+<a data-os-i18n="管理作業 →" href="tasks.html">管理作業 →</a>
 </div>
 <div class="entries" id="upcomingTasks"></div>
 </section>
@@ -94,7 +91,7 @@
 <section class="panel" id="calendar">
 <div class="panelhead">
 <div>
-<h3 data-os-i18n="接下來七天">🗓️ 接下來七天</h3>
+<h3 data-os-i18n="接下來七天" data-os-prefix="🗓️ ">🗓️ 接下來七天</h3>
 <p data-os-i18n="彙整課程、作業與考試">彙整課程、作業與考試</p>
 </div>
 </div>
@@ -113,7 +110,7 @@
 <a class="action" data-os-i18n="前往作業管理 →" href="tasks.html">前往作業管理 →</a>
 </section>
 </div>
-<section class="panel"><h3 data-os-i18n="意見回饋">意見回饋</h3><form id="studentFeedback"><textarea maxlength="2000" name="body" placeholder="請勿填寫敏感個人資料" required="" style="width:100%;min-height:80px"></textarea><button data-os-i18n="送出回饋" type="submit">送出回饋</button></form><p id="feedbackStatus" role="status"></p></section><footer>Student OS · 雲端資料儀表板 · 規則式智慧分析</footer>
+<section class="panel"><h3 data-os-i18n="意見回饋">意見回饋</h3><form id="studentFeedback"><textarea data-os-placeholder="請勿填寫敏感個人資料" maxlength="2000" name="body" placeholder="請勿填寫敏感個人資料" required="" style="width:100%;min-height:80px"></textarea><button data-os-i18n="送出回饋" type="submit">送出回饋</button></form><p id="feedbackStatus" role="status"></p></section><footer>Student OS · 雲端資料儀表板 · 規則式智慧分析</footer>
 </main>
 </div>
 <script src="cloud.js"></script>

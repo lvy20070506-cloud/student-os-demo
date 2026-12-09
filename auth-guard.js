@@ -67,7 +67,7 @@
       // 在頁面右上角新增登出按鈕
       const logoutButton = document.createElement("button");
       logoutButton.type = "button";
-      logoutButton.textContent = "🚪 登出";
+      logoutButton.dataset.osI18n="登出";logoutButton.dataset.osPrefix="🚪 ";logoutButton.textContent="🚪 "+window.osTranslate("登出");
       logoutButton.id = "studentOSLogout";
 
       Object.assign(logoutButton.style, {
@@ -97,7 +97,7 @@
         }
       });
 
-      const banner=document.createElement('div');banner.style.cssText='position:fixed;bottom:12px;right:12px;z-index:9998;background:var(--os-surface,#fff);color:var(--os-text,#333);border:1px solid var(--os-border,#aaa);border-radius:12px;padding:8px;font-size:12px;box-shadow:0 2px 8px #0002';banner.textContent='評分展示版｜全為虛構資料 ';const reset=document.createElement('button');reset.textContent='重置展示資料';reset.onclick=window.demoReset;banner.append(reset);document.body.append(banner);showPage();
+      const banner=document.createElement('div');banner.style.cssText='position:fixed;bottom:12px;right:12px;z-index:9998;background:var(--os-surface,#fff);color:var(--os-text,#333);border:1px solid var(--os-border,#aaa);border-radius:12px;padding:8px;font-size:12px;box-shadow:0 2px 8px #0002';const demoLabel=document.createElement('span');demoLabel.textContent=window.osTranslate('評分展示版')+'｜'+window.osTranslate('全為虛構資料')+' ';banner.append(demoLabel);const reset=document.createElement('button');reset.dataset.osI18n='重置展示資料';reset.textContent=window.osTranslate('重置展示資料');reset.onclick=window.demoReset;banner.append(reset);document.body.append(banner);showPage();
 
     } catch (error) {
       console.error("Student OS 身分驗證失敗：", error);

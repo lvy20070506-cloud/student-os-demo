@@ -1,6 +1,7 @@
 /* 首頁只讀取原有資料，不修改 studentTasks / studentCourses / studentPeriods。 */
 (() => {
   "use strict";
+  const T=window.osTranslate;
   const $ = (id) => document.getElementById(id);
   const escapeHTML = (s) =>
     String(s ?? "").replace(
@@ -68,7 +69,7 @@
   const sorted = pending
     .slice()
     .sort((a, b) => diff(a.deadline) - diff(b.deadline));
-  $("today").textContent = new Intl.DateTimeFormat("zh-TW", {
+  $("today").textContent = new Intl.DateTimeFormat(document.documentElement.lang, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -100,7 +101,7 @@
     return `${start}–${end}`;
   }
   function entry(name, detail, tag = "", kind = "", color = "#b49bdb") {
-    return `<div class="entry"><div class="marker" style="background:${/^#[0-9a-f]{6}$/i.test(color) ? color : color === "theme" ? "var(--os-primary)" : "#b49bdb"}"></div><div class="entrymain"><b>${escapeHTML(name)}</b><small>${escapeHTML(detail)}</small></div>${tag ? `<span class="pill ${kind}">${escapeHTML(tag)}</span>` : ""}</div>`;
+    return `<div class="entry"><div class="marker" style="background:${/^#[0-9a-f]{6}$/i.test(color) ? color : color === "theme" ? "var(--os-primary)" : "#b49bdb"}"></div><div class="entrymain"><b>${escapeHTML(name)}</b><small>${escapeHTML(detail)}</small></div>${tag ? `<span class="pill ${kind}">${escapeHTML(T(tag))}</span>` : ""}</div>`;
   }
   const todayCourses = courses
     .filter((c) => Number(c.day) === currentDay)
@@ -125,7 +126,7 @@
           const n = diff(t.deadline);
           return entry(
             t.name || "未命名作業",
-            `${t.course || "未指定課程"} · 截止 ${t.deadline || "未設定"}`,
+            `${t.course || "未指定課程"} · ${T("截止")} ${t.deadline || "未設定"}`,
             n < 0
               ? "已逾期"
               : n === 0
@@ -133,7 +134,7 @@
                 : n === 1
                   ? "明天截止"
                   : n <= 3
-                    ? `${n} 天後`
+                    ? T("{n} 天後",{n})
                     : "待完成",
             n <= 1 ? "urgent" : n <= 3 ? "soon" : "",
           );
@@ -181,7 +182,7 @@
   if (!osTimerEnabled()) { $("progressHeading").textContent = "課業完成進度"; $("progressDescription").textContent = "依據作業完成狀況，掌握課業進度"; }
   $("progressBar").firstElementChild.style.width = rate + "%";
   $("progressLabel").textContent =
-    `已完成 ${done.length} / ${tasks.length} 項作業`;
+    T("已完成 {n} / {total} 項作業",{n:done.length,total:tasks.length});
   const estimated = done.filter(
     (t) => Number(t.estimatedTime) > 0 && Number(t.actualTime) > 0,
   );
@@ -192,8 +193,8 @@
   const overdue = pending.filter((t) => diff(t.deadline) < 0).length;
   $("insight").textContent =
     (overdue
-      ? `目前有 ${overdue} 項作業逾期，建議先確認是否能補交。`
-      : "目前可以先依截止日期安排待完成作業。") +
+      ? T("目前有 {n} 項作業逾期，建議先確認是否能補交。",{n:overdue})
+      : T("目前可以先依截止日期安排待完成作業。")) +
     (!osTimerEnabled() ? "" : ratio !== null
       ? ` 已有 ${estimated.length} 筆完整時間紀錄，實際／預估時間倍率約 ${ratio.toFixed(2)} 倍。`
       : " 完成作業並記錄實際時間後，這裡會顯示初步效率分析。");

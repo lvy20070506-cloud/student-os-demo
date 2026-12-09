@@ -62,25 +62,29 @@
 <h1>🎓 Student OS</h1>
 <h2>📅 我的課表管理</h2>
 <p>打造屬於自己的大學課表！</p>
-<section class="settings-section" id="importSchedule"><h2>智慧匯入課表</h2><p>上傳 CSV、Excel、PDF 或圖片，確認辨識結果後再新增課程。</p><input id="importFile" type="file" accept=".csv,.xlsx,.xls,.pdf,.jpg,.jpeg,.png,.webp"/><button type="button" id="importRead" disabled>辨識課表</button> <button type="button" id="importTemplate">下載 CSV 範本</button><p id="importStatus" role="status"></p><p>建議欄位：課程名稱、星期、開始節次、結束節次、教室、老師。圖片與 PDF 若無法辨識欄位，可手動修正。</p><div id="importTextArea" hidden><label for="importText">辨識文字（可修正為每列一門課、逗號分隔）</label><textarea id="importText" rows="6" style="width:100%"></textarea><button type="button" id="importParse">重新解析文字</button></div><div id="importPeriods" hidden><h3>辨識節次時間（請確認）</h3><label><input type="checkbox" id="importUsePeriods"/> 同步採用下列節次時間（會影響既有課程）</label><div id="importPeriodRows"></div></div><div style="overflow:auto"><table id="importPreview" hidden><thead><tr><th>課程名稱</th><th>星期（1–7）</th><th>開始節次</th><th>結束節次</th><th>教室</th><th>老師</th><th>操作</th></tr></thead><tbody></tbody></table></div><button type="button" id="importAdd" disabled>新增預覽列</button> <button type="button" id="importCommit" disabled>確認並匯入課表</button><p id="importCommitStatus" role="status" aria-live="polite"></p></section><section class="settings-section">
-<h2>⚙️ 自訂上課節次</h2>
+<section class="settings-section" id="importSchedule"><h2 data-os-i18n="智慧匯入課表">智慧匯入課表</h2><p>上傳 CSV、Excel、PDF 或圖片，確認辨識結果後再新增課程。</p><input accept=".csv,.xlsx,.xls,.pdf,.jpg,.jpeg,.png,.webp" id="importFile" type="file"/><button data-os-i18n="辨識課表" disabled="" id="importRead" type="button">辨識課表</button> <button data-os-i18n="下載 CSV 範本" id="importTemplate" type="button">下載 CSV 範本</button><p id="importStatus" role="status"></p><p>建議欄位：課程名稱、星期、開始節次、結束節次、教室、老師。圖片與 PDF 若無法辨識欄位，可手動修正。</p><div hidden="" id="importTextArea"><label for="importText">辨識文字（可修正為每列一門課、逗號分隔）</label><textarea id="importText" rows="6" style="width:100%"></textarea><button data-os-i18n="重新解析文字" id="importParse" type="button">重新解析文字</button></div><div hidden="" id="importPeriods"><h3>辨識節次時間（請確認）</h3><label><input id="importUsePeriods" type="checkbox"/> 同步採用下列節次時間（會影響既有課程）</label><div id="importPeriodRows"></div></div><div style="overflow:auto"><table hidden="" id="importPreview"><thead><tr><th><span data-os-i18n="課程名稱">課程名稱</span></th><th>星期（1–7）</th><th><span data-os-i18n="開始節次">開始節次</span></th><th><span data-os-i18n="結束節次">結束節次</span></th><th>教室</th><th>老師</th><th><span data-os-i18n="操作">操作</span></th></tr></thead><tbody></tbody></table></div><button data-os-i18n="新增預覽列" disabled="" id="importAdd" type="button">新增預覽列</button> <button data-os-i18n="確認並匯入課表" disabled="" id="importCommit" type="button">確認並匯入課表</button><p aria-live="polite" id="importCommitStatus" role="status"></p></section><section class="settings-section">
+<h2 data-os-i18n="自訂上課節次" data-os-prefix="⚙️ ">⚙️ 自訂上課節次</h2>
 <p>依照學校的時間，自行設定每節課。</p>
 <div id="periodList"></div>
 <div class="actions">
-<button id="addPeriodBtn" type="button">
+<button data-os-i18n="新增節次" data-os-prefix="
+          ＋ " data-os-suffix="
+        " id="addPeriodBtn" type="button">
           ＋ 新增節次
         </button>
-<button id="savePeriodsBtn" type="button">
+<button data-os-i18n="儲存時間設定" data-os-prefix="
+          💾 " data-os-suffix="
+        " id="savePeriodsBtn" type="button">
           💾 儲存時間設定
         </button>
 </div>
 </section>
 <section class="course-section">
-<h2 data-os-i18n="新增課程">📚 新增課程</h2>
+<h2 data-os-i18n="新增課程" data-os-prefix="📚 ">📚 新增課程</h2>
 <p data-os-i18n="建立自己的課程，讓課表更加完整！">建立自己的課程，讓課表更加完整！</p>
 <div class="course-form">
 <span data-os-i18n="課程名稱">課程名稱</span>
-<input id="courseName" placeholder="請輸入課程名稱" data-os-placeholder="請輸入課程名稱" type="text"/>
+<input data-os-placeholder="請輸入課程名稱" id="courseName" placeholder="請輸入課程名稱" type="text"/>
 <span data-os-i18n="上課星期">上課星期</span>
 <select id="courseDay">
 <option data-os-i18n="請選擇星期" value="">請選擇星期</option>
@@ -94,39 +98,38 @@
 </select>
 <span data-os-i18n="開始節次">開始節次</span>
 <select id="courseStart">
-<option value="">請選擇開始節次</option>
+<option data-os-i18n="請選擇開始節次" value="">請選擇開始節次</option>
 </select>
 <span data-os-i18n="結束節次">結束節次</span>
 <select id="courseEnd">
-<option value="">請選擇結束節次</option>
+<option data-os-i18n="請選擇結束節次" value="">請選擇結束節次</option>
 </select>
 <span data-os-i18n="上課教室">上課教室</span>
-<input id="courseRoom" placeholder="上課教室（選填）" data-os-placeholder="上課教室（選填）" type="text"/>
+<input data-os-placeholder="上課教室（選填）" id="courseRoom" placeholder="上課教室（選填）" type="text"/>
 <span data-os-i18n="授課老師">授課老師</span>
-<input id="courseTeacher" placeholder="授課老師（選填）" data-os-placeholder="授課老師（選填）" type="text"/>
+<input data-os-placeholder="授課老師（選填）" id="courseTeacher" placeholder="授課老師（選填）" type="text"/>
 <span data-os-i18n="課程顏色">課程顏色</span>
 <div class="color-picker">
-
-<label for="courseColorMode" data-os-i18n="配色模式">配色模式</label><select id="courseColorMode"><option value="theme" data-os-i18n="跟隨系統主題（預設）">跟隨系統主題（預設）</option><option value="custom" data-os-i18n="自訂課程顏色">自訂課程顏色</option></select><div id="courseCustomColor"><input id="courseColor" type="color" value="#b8a4f5"/></div>
+<label data-os-i18n="配色模式" for="courseColorMode">配色模式</label><select id="courseColorMode"><option data-os-i18n="跟隨系統主題（預設）" value="theme">跟隨系統主題（預設）</option><option data-os-i18n="自訂課程顏色" value="custom">自訂課程顏色</option></select><div id="courseCustomColor"><input id="courseColor" type="color" value="#b8a4f5"/></div>
 </div>
 <!-- 新增按鈕 -->
-<button data-os-i18n="新增課程" id="addCourseBtn" type="button">
+<button data-os-i18n="新增課程" data-os-prefix="＋ " id="addCourseBtn" type="button">
       ＋ 新增課程
     </button>
-<button data-os-i18n="取消編輯" hidden="" id="cancelEditBtn" type="button">
+<button data-os-i18n="取消編輯" data-os-prefix="✖ " hidden="" id="cancelEditBtn" type="button">
       ✖ 取消編輯
     </button>
 </div>
 </section>
 <section class="schedule-section">
-<h2 data-os-i18n="我的每週課表">🗓️ 我的每週課表</h2><button class="leave-btn" data-os-i18n="請假登記／編輯" onclick="window.osLeave.open()" type="button">請假登記／編輯</button><label><span data-os-static="">查看請假日期 </span><input id="leaveViewDate" type="date"/></label>
-<button type="button" id="allCourseTheme">全部套用系統主題</button><p>點擊空白格新增課程，或點擊已有課程直接編輯。</p>
+<h2 data-os-i18n="我的每週課表" data-os-prefix="🗓️ ">🗓️ 我的每週課表</h2><button class="leave-btn" data-os-i18n="請假登記／編輯" onclick="window.osLeave.open()" type="button">請假登記／編輯</button><label><span data-os-i18n="查看請假日期" data-os-static="" data-os-suffix=" ">查看請假日期 </span><input id="leaveViewDate" type="date"/></label>
+<button data-os-i18n="全部套用系統主題" id="allCourseTheme" type="button">全部套用系統主題</button><p>點擊空白格新增課程，或點擊已有課程直接編輯。</p>
 <div class="schedule-scroll">
 <div id="weeklySchedule"></div>
 </div>
 </section>
 <section class="course-list-section">
-<h2 data-os-i18n="我的課程清單">📚 我的課程清單</h2>
+<h2 data-os-i18n="我的課程清單" data-os-prefix="📚 ">📚 我的課程清單</h2>
 <p>管理已新增的課程，方便查看與調整。</p>
 <div id="courseList"></div>
 </section>
@@ -134,7 +137,7 @@
 <dialog aria-labelledby="quickCourseTitle" id="quickCourseDialog">
 <div class="quick-heading"><h2 data-os-i18n="新增課程" id="quickCourseTitle">新增課程</h2><button aria-label="關閉" data-os-aria="關閉" id="quickClose" type="button">×</button></div>
 <p id="quickCourseHint"></p><div id="quickCourseBody"></div>
-<div class="quick-actions"><button hidden="" id="quickDelete" type="button" data-os-i18n="刪除課程">刪除課程</button></div>
+<div class="quick-actions"><button data-os-i18n="刪除課程" hidden="" id="quickDelete" type="button">刪除課程</button></div>
 </dialog>
 <script src="cloud.js"></script>
 <script src="schedule-import.js"></script>

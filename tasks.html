@@ -58,53 +58,50 @@
 <body class="os-unified os-layout os-tasks os-sidebar-collapsed" data-page="tasks"><div class="app os-page-frame"><aside class="os-sidebar" id="osSidebar"></aside>
 <main class="container">
 <h1>🎓 Student OS</h1>
-<h2>你的 AI 大學生生存助手</h2>
-<p>讓每一天的學習更有效率！</p>
+<h2 data-os-i18n="你的 AI 大學生生存助手">你的 AI 大學生生存助手</h2>
+<p data-os-i18n="讓每一天的學習更有效率！">讓每一天的學習更有效率！</p>
 <section class="task-section">
-<h2 data-os-i18n="我的作業清單">📚 我的作業清單</h2>
+<h2 data-os-i18n="我的作業清單" data-os-prefix="📚 ">📚 我的作業清單</h2>
 <div class="task-form">
-<input id="taskInput" placeholder="請輸入作業名稱" type="text"/>
+<input data-os-placeholder="請輸入作業名稱" id="taskInput" placeholder="請輸入作業名稱" type="text"/>
 <!-- 📚 選擇課表中的課程 -->
 <select id="courseSelect">
 <option data-os-i18n="請選擇課程" value="">請選擇課程</option>
 </select>
 <!-- 📚 手動輸入課程名稱 -->
-<input id="courseInput" maxlength="50" placeholder="或手動輸入課程名稱" type="text"/>
+<input data-os-placeholder="或手動輸入課程名稱" id="courseInput" maxlength="50" placeholder="或手動輸入課程名稱" type="text"/>
 <div class="date-fields">
-<select aria-label="年份" id="yearSelect"></select>
+<select aria-label="年份" data-os-aria="年份" id="yearSelect"></select>
 <span data-os-i18n="日期年">年</span>
-<select aria-label="月份" id="monthSelect"></select>
+<select aria-label="月份" data-os-aria="月份" id="monthSelect"></select>
 <span data-os-i18n="日期月">月</span>
-<select aria-label="日期" id="daySelect"></select><span data-os-i18n="日期日">日</span>
+<select aria-label="日期" data-os-aria="日期" id="daySelect"></select><span data-os-i18n="日期日">日</span>
 </div>
-<input id="estimatedTime" min="1" placeholder="預估時間（分鐘）" step="1" type="number"/>
+<input data-os-placeholder="預估時間（分鐘）" id="estimatedTime" min="1" placeholder="預估時間（分鐘）" step="1" type="number"/>
 <button data-os-i18n="新增作業" id="addTaskBtn">新增作業</button>
-<button data-os-i18n="取消編輯" hidden="" id="cancelTaskEditBtn" type="button">
+<button data-os-i18n="取消編輯" data-os-prefix="✖ " hidden="" id="cancelTaskEditBtn" type="button">
   ✖ 取消編輯
 </button>
 </div>
-<span data-os-static=""> 依課程篩選作業 </span>
 <div class="task-filter">
-<label for="courseFilter">📚 依課程篩選作業：</label>
+<label data-os-i18n="依課程篩選作業" data-os-prefix="📚 " data-os-suffix="：" for="courseFilter">📚 依課程篩選作業：</label>
 <select id="courseFilter">
 <option data-os-i18n="全部課程" value="all">全部課程</option>
 </select>
 </div>
-<span data-os-static=""> 🎯 智慧作業推薦 </span>
 <section class="task-recommendation-section">
-<h2 data-os-i18n="智慧作業推薦">🎯 智慧作業推薦</h2>
-<p>依據作業資料，建議優先處理的作業。</p>
+<h2 data-os-i18n="智慧作業推薦" data-os-prefix="🎯 ">🎯 智慧作業推薦</h2>
+<p data-os-i18n="依據作業資料，建議優先處理的作業。">依據作業資料，建議優先處理的作業。</p>
 <div id="taskRecommendation"></div>
 </section>
 <ul id="taskList"></ul>
-<span data-os-static=""> 📊 各課程作業完成率 </span>
 <section class="course-progress-section">
-<h2 data-os-i18n="各課程作業完成率">📊 各課程作業完成率</h2>
-<p>掌握每門課的作業完成進度！</p>
+<h2 data-os-i18n="各課程作業完成率" data-os-prefix="📊 ">📊 各課程作業完成率</h2>
+<p data-os-i18n="掌握每門課的作業完成進度！">掌握每門課的作業完成進度！</p>
 <div id="courseProgressList"></div>
 </section>
 <section class="efficiency-section">
-<h2 data-os-i18n="我的學習效率分析">📊 我的學習效率分析</h2>
+<h2 data-os-i18n="我的學習效率分析" data-os-prefix="📊 ">📊 我的學習效率分析</h2>
 <p id="completedCount">已完成作業：0 份</p>
 <p id="totalEstimated">總預估時間：0 分鐘</p>
 <p id="totalActual">總實際時間：0 分鐘</p>

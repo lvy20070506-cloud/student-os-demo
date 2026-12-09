@@ -1,3 +1,4 @@
+const taskT=(key,vars)=>window.osTranslate(key,vars);
 
 
 // 📦 讀取已儲存的作業資料
@@ -218,7 +219,7 @@ function editTask(taskId) {
   daySelect.value = day;
   estimatedTimeInput.value = task.estimatedTime;
 
-  addTaskBtn.textContent = "💾 儲存作業修改";
+  addTaskBtn.dataset.osI18n="儲存作業修改";addTaskBtn.textContent=taskT("儲存作業修改");
   document.getElementById("cancelTaskEditBtn").hidden = false;
   taskInput.scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -231,7 +232,7 @@ function cancelTaskEdit() {
   const courseSelect = document.getElementById("courseSelect");
   if (courseSelect) courseSelect.value = "";
   estimatedTimeInput.value = "";
-  addTaskBtn.textContent = "新增作業";
+  addTaskBtn.dataset.osI18n="新增作業";addTaskBtn.textContent=taskT("新增作業");
   document.getElementById("cancelTaskEditBtn").hidden = true;
 }
 
@@ -355,7 +356,7 @@ async function addTask() {
 
   // 恢復新增模式
   editingTaskId = null;
-  addTaskBtn.textContent = "新增作業";
+  addTaskBtn.dataset.osI18n="新增作業";addTaskBtn.textContent=taskT("新增作業");
 
   document.getElementById("cancelTaskEditBtn").hidden = true;
 
@@ -380,13 +381,13 @@ function getDaysLeft(deadline) {
 // 判斷緊急程度
 function getPriority(days) {
   if (days < 0) {
-    return "⚫ 已逾期";
+    return "⚫ "+taskT("已逾期");
   } else if (days <= 1) {
-    return "🔴 緊急";
+    return "🔴 "+taskT("緊急");
   } else if (days <= 3) {
-    return "🟡 優先";
+    return "🟡 "+taskT("優先");
   } else {
-    return "🟢 尚有時間";
+    return "🟢 "+taskT("尚有時間");
   }
 }
 
@@ -415,13 +416,13 @@ function updateCourseFilter() {
   // 全部課程
   const allOption = document.createElement("option");
   allOption.value = "all";
-  allOption.textContent = "全部課程";
+  allOption.dataset.osI18n="全部課程";allOption.textContent=taskT("全部課程");
   courseFilter.appendChild(allOption);
 
   // 未分類
   const uncategorizedOption = document.createElement("option");
   uncategorizedOption.value = "__uncategorized__";
-  uncategorizedOption.textContent = "未分類";
+  uncategorizedOption.dataset.osI18n="未分類";uncategorizedOption.textContent=taskT("未分類");
   courseFilter.appendChild(uncategorizedOption);
 
   // 各課程
@@ -500,12 +501,12 @@ function analyzeCourseProgress() {
     // 完成數量
     const detail = document.createElement("p");
     detail.textContent =
-      `已完成 ${stats.completed} / 共 ${stats.total} 份作業`;
+      taskT("已完成 {n} / 共 {total} 份作業",{n:stats.completed,total:stats.total});
 
     // 百分比
     const rate = document.createElement("p");
     rate.className = "progress-rate";
-    rate.textContent = `完成率：${percentage}%`;
+    rate.textContent = `${taskT("完成率")}：${percentage}%`;
 
     // 進度條外框
     const progressBar = document.createElement("div");
@@ -596,11 +597,11 @@ function showTaskRecommendation() {
 
   const course = document.createElement("p");
   course.textContent =
-    "所屬課程：" + (recommended.course || "未分類");
+    taskT("所屬課程")+": "+(recommended.course || taskT("未分類"));
 
   const time = document.createElement("p");
   time.textContent =
-    "預估完成時間：" + recommended.estimatedTime + " 分鐘";
+    taskT("預估完成時間")+"："+recommended.estimatedTime+" "+taskT("分鐘");
 
   const reason = document.createElement("p");
   reason.className = "recommendation-reason";
@@ -661,18 +662,18 @@ function showTasks() {
     taskInfo.innerHTML = `
       <h3>📚 ${escapeHTML(task.name)}</h3>
 
-      <p>📖 所屬課程：${escapeHTML(task.course || "未分類")}</p>
+      <p>📖 ${escapeHTML(taskT("所屬課程"))}：${escapeHTML(task.course || taskT("未分類"))}</p>
 
-      <p>📅 截止日期：${task.deadline.replaceAll("-", "/")}</p>
+      <p>📅 ${escapeHTML(taskT("截止日期"))}：${task.deadline.replaceAll("-", "/")}</p>
 
-      <p data-timer-only>⏱️ 預估時間：${task.estimatedTime ?? "未設定"} 分鐘</p>
+      <p data-timer-only>⏱️ ${escapeHTML(taskT("預估時間"))}：${task.estimatedTime ?? escapeHTML(taskT("未設定"))} ${escapeHTML(taskT("分鐘"))}</p>
     `;
 
     // 判斷完成狀態
     if (task.completed === true) {
 
       taskInfo.innerHTML += `
-        <p>✅ 已完成${osTimerEnabled() && task.actualTime != null ? `｜實際時間：${task.actualTime} 分鐘` : ""}</p>
+        <p>✅ ${escapeHTML(taskT("已完成"))}${osTimerEnabled() && task.actualTime != null ? `｜${escapeHTML(taskT("實際時間"))}：${task.actualTime} ${escapeHTML(taskT("分鐘"))}` : ""}</p>
       `;
 
     } else {
@@ -682,16 +683,16 @@ function showTasks() {
 
       // 判斷作業是否逾期
       if (days < 0) {
-        deadlineText = "❌ 未完成｜逾期 " + Math.abs(days) + " 天";
+        deadlineText = "❌ "+taskT("未完成")+"｜"+taskT("逾期 {n} 天",{n:Math.abs(days)});
       } else if (days === 0) {
-        deadlineText = "⏰ 今天截止";
+        deadlineText = "⏰ "+taskT("今天截止");
       } else {
-        deadlineText = "⏳ 剩餘 " + days + " 天";
+        deadlineText = "⏳ "+taskT("剩餘 {n} 天",{n:days});
       }
 
       // 顯示作業狀態與緊急程度
       taskInfo.innerHTML += `
-        <p>${deadlineText}｜${getPriority(days)}</p>
+        <p>${deadlineText}｜${escapeHTML(taskT(getPriority(days)))}</p>
       `;
 
     }
@@ -699,7 +700,7 @@ function showTasks() {
     // ✏️ 建立編輯按鈕
     let editBtn = document.createElement("button");
 
-    editBtn.textContent = "✏️ 編輯";
+    editBtn.textContent = "✏️ "+taskT("編輯");
     editBtn.className = "edit-task-btn";
 
     // 點擊後進入編輯模式
@@ -711,7 +712,7 @@ function showTasks() {
     let completeBtn = document.createElement("button");
 
     completeBtn.className = "os-complete-btn";
-    completeBtn.textContent = "✅ 完成";
+    completeBtn.textContent = "✅ "+taskT("完成");
 
     // 已完成的作業不需要再次點擊
     completeBtn.disabled = task.completed === true;
@@ -722,7 +723,7 @@ function showTasks() {
     });
     let deleteBtn = document.createElement("button");
     deleteBtn.className = "delete-btn";
-    deleteBtn.textContent = "🗑️ 刪除";
+    deleteBtn.textContent = "🗑️ "+taskT("刪除");
 
     deleteBtn.addEventListener("click", function() {
       deleteTask(task.id);
