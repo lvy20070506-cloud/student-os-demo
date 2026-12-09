@@ -131,21 +131,25 @@ function updateCoursePeriodOptions() {
   if (!startSelect || !endSelect) return;
 
   startSelect.innerHTML =
-    '<option value="">請選擇開始節次</option>';
+    '<option value="" data-os-i18n="請選擇開始節次">請選擇開始節次</option>';
 
   endSelect.innerHTML =
-    '<option value="">請選擇結束節次</option>';
+    '<option value="" data-os-i18n="請選擇結束節次">請選擇結束節次</option>';
 
   periods.forEach((period, index) => {
     const value = index + 1;
 
     const startOption = document.createElement("option");
     startOption.value = value;
-    startOption.textContent = `第 ${value} 節`;
+    startOption.dataset.osI18n = "第 {n} 節";
+    startOption.dataset.osNumber = String(value);
+    startOption.textContent = (window.osTranslate?.("第 {n} 節") || "第 {n} 節").replace("{n}", value);
 
     const endOption = document.createElement("option");
     endOption.value = value;
-    endOption.textContent = `第 ${value} 節`;
+    endOption.dataset.osI18n = "第 {n} 節";
+    endOption.dataset.osNumber = String(value);
+    endOption.textContent = (window.osTranslate?.("第 {n} 節") || "第 {n} 節").replace("{n}", value);
 
     startSelect.appendChild(startOption);
     endSelect.appendChild(endOption);
@@ -431,7 +435,7 @@ async function persistCourseForm() {
 
   // 恢復新增模式
   editingCourseId = null;
-  document.getElementById("addCourseBtn").textContent = "＋ 新增課程";
+  setCourseText("addCourseBtn", "新增課程");
   
   document.getElementById("cancelEditBtn").hidden = true;
   
@@ -459,8 +463,7 @@ function editCourse(courseId, scroll = true) {
     course.color || "#b5a5ef";
   setCourseColorMode(course.colorMode === "theme" ? "theme" : "custom");
 
-  document.getElementById("addCourseBtn").textContent =
-    "💾 儲存課程修改";
+  setCourseText("addCourseBtn", "儲存課程修改");
   document.getElementById("cancelEditBtn").hidden = false;
 
   if (scroll) document.getElementById("courseName").scrollIntoView({
@@ -484,8 +487,7 @@ function cancelEditCourse() {
   setCourseColorMode("theme");
 
   // 恢復新增模式
-  document.getElementById("addCourseBtn").textContent =
-    "＋ 新增課程";
+  setCourseText("addCourseBtn", "新增課程");
 
   document.getElementById("cancelEditBtn").hidden = true;
 }
@@ -581,6 +583,11 @@ let courseBusy = false;
 function setQuickBusy(busy) {
   for (const el of [document.getElementById("addCourseBtn"), document.getElementById("cancelEditBtn"), document.getElementById("quickClose"), quickDelete]) el.disabled = busy;
 }
+function setCourseText(id, key) {
+  const el = document.getElementById(id);
+  el.dataset.osI18n = key;
+  el.textContent = window.osTranslate?.(key) || key;
+}
 function openQuickCourse(day, period, course) {
   if (courseBusy || quickDialog.open) return;
   cancelEditCourse();
@@ -591,8 +598,11 @@ function openQuickCourse(day, period, course) {
     document.getElementById("courseStart").value = String(period);
     document.getElementById("courseEnd").value = String(period);
   }
-  document.getElementById("quickCourseTitle").textContent = course ? "編輯課程" : "新增課程";
-  document.getElementById("quickCourseHint").textContent = `星期${"一二三四五六日"[day-1]}・第 ${period} 節（可調整開始與結束節次）`;
+  setCourseText("quickCourseTitle", course ? "編輯課程" : "新增課程");
+  const hint = document.getElementById("quickCourseHint");
+  hint.dataset.osCourseHint = `星期${"一二三四五六日"[day-1]}`;
+  hint.dataset.osNumber = String(period);
+  hint.textContent = `${hint.dataset.osCourseHint}・第 ${period} 節（可調整開始與結束節次）`;
   document.getElementById("quickCourseBody").append(quickForm);
   document.getElementById("cancelEditBtn").hidden = false;
   quickDelete.hidden = !course;

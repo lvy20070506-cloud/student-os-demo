@@ -79,9 +79,9 @@
 <h2 data-os-i18n="新增課程">📚 新增課程</h2>
 <p>建立自己的課程，讓課表更加完整！</p>
 <div class="course-form">
-<span data-os-static=""> 課程名稱 </span>
-<input id="courseName" placeholder="請輸入課程名稱" type="text"/>
-<span data-os-static=""> 上課星期 </span>
+<span data-os-i18n="課程名稱">課程名稱</span>
+<input id="courseName" placeholder="請輸入課程名稱" data-os-placeholder="請輸入課程名稱" type="text"/>
+<span data-os-i18n="上課星期">上課星期</span>
 <select id="courseDay">
 <option data-os-i18n="請選擇星期" value="">請選擇星期</option>
 <option data-os-i18n="星期一" value="1">星期一</option>
@@ -92,22 +92,22 @@
 <option data-os-i18n="星期六" value="6">星期六</option>
 <option data-os-i18n="星期日" value="7">星期日</option>
 </select>
-<span data-os-static=""> 開始節次 </span>
+<span data-os-i18n="開始節次">開始節次</span>
 <select id="courseStart">
 <option value="">請選擇開始節次</option>
 </select>
-<span data-os-static=""> 結束節次 </span>
+<span data-os-i18n="結束節次">結束節次</span>
 <select id="courseEnd">
 <option value="">請選擇結束節次</option>
 </select>
-<span data-os-static=""> 上課教室 </span>
-<input id="courseRoom" placeholder="上課教室（選填）" type="text"/>
-<span data-os-static=""> 授課老師 </span>
-<input id="courseTeacher" placeholder="授課老師（選填）" type="text"/>
-<span data-os-static=""> 課程顏色 </span>
+<span data-os-i18n="上課教室">上課教室</span>
+<input id="courseRoom" placeholder="上課教室（選填）" data-os-placeholder="上課教室（選填）" type="text"/>
+<span data-os-i18n="授課老師">授課老師</span>
+<input id="courseTeacher" placeholder="授課老師（選填）" data-os-placeholder="授課老師（選填）" type="text"/>
+<span data-os-i18n="課程顏色">課程顏色</span>
 <div class="color-picker">
-<label for="courseColor">🎨 課程顏色：</label>
-<label for="courseColorMode">配色模式</label><select id="courseColorMode"><option value="theme">跟隨系統主題（預設）</option><option value="custom">自訂課程顏色</option></select><div id="courseCustomColor"><input id="courseColor" type="color" value="#b8a4f5"/></div>
+<label for="courseColor" data-os-i18n="課程顏色">課程顏色</label>
+<label for="courseColorMode" data-os-i18n="配色模式">配色模式</label><select id="courseColorMode"><option value="theme" data-os-i18n="跟隨系統主題（預設）">跟隨系統主題（預設）</option><option value="custom" data-os-i18n="自訂課程顏色">自訂課程顏色</option></select><div id="courseCustomColor"><input id="courseColor" type="color" value="#b8a4f5"/></div>
 </div>
 <!-- 新增按鈕 -->
 <button data-os-i18n="新增課程" id="addCourseBtn" type="button">
@@ -134,7 +134,7 @@
 <dialog aria-labelledby="quickCourseTitle" id="quickCourseDialog">
 <div class="quick-heading"><h2 data-os-i18n="新增課程" id="quickCourseTitle">新增課程</h2><button aria-label="關閉" id="quickClose" type="button">×</button></div>
 <p id="quickCourseHint"></p><div id="quickCourseBody"></div>
-<div class="quick-actions"><button hidden="" id="quickDelete" type="button">刪除課程</button></div>
+<div class="quick-actions"><button hidden="" id="quickDelete" type="button" data-os-i18n="刪除課程">刪除課程</button></div>
 </dialog>
 <script src="cloud.js"></script>
 <script src="schedule-import.js"></script>
